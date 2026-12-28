@@ -158,6 +158,10 @@ const uiCallbacks = {
       tUlt.classList.toggle('locked', !ultReady);
       tUltBadge.textContent = ultReady ? 'MAX!' : `${Math.round(f1.superMeter)}%`;
     }
+    // Guarantee mobile controls never stay hidden or show up late during a fight!
+    if (isTouchDevice() && ['intro', 'fighting', 'roundOver'].includes(eng.phase) && !(isPhoneLike() && isPortraitNow())) {
+      $('touch-controls').classList.remove('hidden');
+    }
   },
 
   showToast(msg) {
@@ -430,8 +434,9 @@ function launchMatch(isBoss = false) {
   if ($('sp-icon-ult')) $('sp-icon-ult').textContent = p1Cfg.superIcon || '★';
   if ($('t-icon-ult')) $('t-icon-ult').textContent = p1Cfg.superIcon || '★';
   $('hud-ult-label').textContent = p1Cfg.superName || 'SUPER';
-  syncTouchControls();
+  // Start match FIRST so engine.phase === 'intro' before syncTouchControls() runs!
   engine.startMatch(p1Cfg, getFighter(state.p2Id), state.mode, state.difficulty, isBoss);
+  syncTouchControls();
 }
 
 function startArcade() {
@@ -867,7 +872,98 @@ window.addEventListener('keyup', (e) => {
   });
 });
 
-// Multi-Touch Safe Controls (supports simultaneous hold + tap, pointer capture, and no sticky block keys!)
+// ====== VIRTUAL THUMB JOYSTICK (LEFT SIDE) ======
+const joyZone = $('joy-zone');
+const joyBase = $('joy-base');
+const joyKnob = $('joy-knob');
+const joyInd = {
+  up: $('joy-ind-up'),
+  down: $('joy-ind-down'),
+  left: $('joy-ind-left'),
+  right: $('joy-ind-right'),
+};
+let joyPointerId = null;
+
+function setJoyState(dx, dy, maxR) {
+  const dist = Math.hypot(dx, dy);
+  const clamped = dist > maxR ? maxR / dist : 1;
+  const cx = dx * clamped;
+  const cy = dy * clamped;
+  const nx = maxR > 0 ? cx / maxR : 0;
+  const ny = maxR > 0 ? cy / maxR : 0;
+  if (joyKnob) joyKnob.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px)`;
+
+  const p1 = engine.inputs.p1;
+  const left = nx < -0.22;
+  const right = nx > 0.22;
+  const up = ny < -0.45;
+  const down = ny > 0.35;
+  const holdValues = typeof activeTouchPointers !== 'undefined' ? Array.from(activeTouchPointers.values()) : [];
+  const jumpBtnHeld = holdValues.some((r) => r.act === 'jump');
+  if (left && !p1.left) engine.registerTapDirection('p1', -1);
+  if (right && !p1.right) engine.registerTapDirection('p1', 1);
+  p1.left = left;
+  p1.right = right;
+  p1.up = up || jumpBtnHeld;
+  p1.down = down;
+
+  joyInd.left?.classList.toggle('active', left);
+  joyInd.right?.classList.toggle('active', right);
+  joyInd.up?.classList.toggle('active', up);
+  joyInd.down?.classList.toggle('active', down);
+}
+
+function resetJoystick() {
+  joyPointerId = null;
+  if (joyKnob) {
+    joyKnob.classList.remove('dragging');
+    joyKnob.style.transform = 'translate(0px, 0px)';
+  }
+  const p1 = engine.inputs.p1;
+  const holdValues = typeof activeTouchPointers !== 'undefined' ? Array.from(activeTouchPointers.values()) : [];
+  const blockBackLeft = holdValues.some((r) => r.act === 'block' && r.backKey === 'left');
+  const blockBackRight = holdValues.some((r) => r.act === 'block' && r.backKey === 'right');
+  const jumpBtnHeld = holdValues.some((r) => r.act === 'jump');
+  p1.left = blockBackLeft;
+  p1.right = blockBackRight;
+  p1.up = jumpBtnHeld;
+  p1.down = false;
+  Object.values(joyInd).forEach((el) => el?.classList.remove('active'));
+}
+
+function handleJoyMove(e) {
+  if (!joyBase) return;
+  const rect = joyBase.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+  const maxR = rect.width * 0.36;
+  setJoyState(e.clientX - centerX, e.clientY - centerY, maxR);
+}
+
+if (joyZone) {
+  joyZone.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    sfx.ensureContext();
+    if (isPhoneLike() && !getFullscreenElement() && canUseFullscreen()) enterFullscreenAndLandscape();
+    joyPointerId = e.pointerId;
+    try { joyZone.setPointerCapture(e.pointerId); } catch {}
+    joyKnob?.classList.add('dragging');
+    handleJoyMove(e);
+  });
+  joyZone.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== joyPointerId) return;
+    e.preventDefault();
+    handleJoyMove(e);
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => {
+    joyZone.addEventListener(ev, (e) => {
+      if (e.pointerId !== joyPointerId) return;
+      resetJoystick();
+    });
+  });
+}
+
+// Multi-Touch Safe Controls (supports simultaneous joystick + jump + attack + specials + block!)
 const activeTouchPointers = new Map();
 const touchControlsEl = $('touch-controls');
 touchControlsEl?.addEventListener('contextmenu', (e) => e.preventDefault());
