@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:ital,wght@0,500;0,700;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
   <script type="importmap">
     {
       "imports": {
@@ -181,23 +181,15 @@
       </div>
     </div>
 
-    <!-- Mobile / Touch Controls: LEFT = Virtual Thumb Joystick + Jump | RIGHT = Specials & Normal Fight -->
+    <!-- Mobile / Touch Controls: LEFT = Classic Move & Jump D-Pad | RIGHT = Specials & Normal Fight -->
     <div id="touch-controls" class="hidden">
-      <!-- LEFT SIDE: Smooth Virtual Joystick + Dedicated Jump Icon -->
-      <div class="touch-left-group">
-        <div class="joystick-zone" id="joy-zone" aria-label="Movement Joystick">
-          <div class="joy-base" id="joy-base">
-            <span class="joy-dir joy-up" id="joy-ind-up">▲</span>
-            <span class="joy-dir joy-down" id="joy-ind-down">▼</span>
-            <span class="joy-dir joy-left" id="joy-ind-left">◀</span>
-            <span class="joy-dir joy-right" id="joy-ind-right">▶</span>
-            <div class="joy-knob" id="joy-knob"></div>
-          </div>
-          <div class="joy-label">MOVE</div>
+      <div class="touch-dpad">
+        <button type="button" class="t-btn t-up" data-action="jump" aria-label="Jump">▲</button>
+        <div class="t-mid-row">
+          <button type="button" class="t-btn t-left" data-action="left" aria-label="Move Left">◀</button>
+          <button type="button" class="t-btn t-right" data-action="right" aria-label="Move Right">▶</button>
         </div>
-        <button type="button" class="t-btn t-act t-jump" data-action="jump" aria-label="Jump">
-          <span class="t-main">⬆</span><small>JUMP</small>
-        </button>
+        <button type="button" class="t-btn t-down" data-action="crouch" aria-label="Crouch">▼</button>
       </div>
 
       <!-- RIGHT SIDE: Special Power Orbs (top) + Block / Grab / Kick / Punch (bottom) -->
@@ -580,6 +572,6 @@
     </div>
   </div>
 
-  <script type="module" src="src/main.js?v=11"></script>
+  <script type="module" src="src/main.js?v=12"></script>
 </body>
 </html>

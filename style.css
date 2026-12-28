@@ -591,7 +591,7 @@ html, body {
   transform: scale(1.1);
 }
 
-/* Touch Controls — LEFT: Virtual Thumb Joystick + Jump | RIGHT: Specials + Normal Fight */
+/* Touch Controls — LEFT: Classic Move & Jump D-Pad | RIGHT: Specials + Normal Fight */
 #touch-controls {
   position: absolute;
   inset: 0;
@@ -604,82 +604,21 @@ html, body {
   touch-action: none;
 }
 
-.touch-left-group, .touch-actions {
+.touch-dpad, .touch-actions {
   pointer-events: auto;
   touch-action: none;
 }
 
-.touch-left-group {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-}
-
-.joystick-zone {
+.touch-dpad {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  touch-action: none;
+  gap: 2px;
 }
 
-.joy-base {
-  position: relative;
-  width: 118px;
-  height: 118px;
-  border-radius: 50%;
-  border: 2.5px solid rgba(0, 210, 255, 0.58);
-  background: radial-gradient(circle, rgba(20, 32, 54, 0.65) 0%, rgba(8, 12, 22, 0.72) 100%);
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.52), inset 0 0 18px rgba(0, 210, 255, 0.16);
-  backdrop-filter: blur(5px);
+.t-mid-row {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  touch-action: none;
-}
-
-.joy-dir {
-  position: absolute;
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.42);
-  pointer-events: none;
-  transition: color 0.08s ease, text-shadow 0.08s ease, transform 0.08s ease;
-}
-.joy-up { top: 6px; left: 50%; transform: translateX(-50%); }
-.joy-down { bottom: 6px; left: 50%; transform: translateX(-50%); }
-.joy-left { left: 7px; top: 50%; transform: translateY(-50%); }
-.joy-right { right: 7px; top: 50%; transform: translateY(-50%); }
-
-.joy-dir.active {
-  color: var(--gold);
-  text-shadow: 0 0 10px rgba(255, 207, 51, 0.95);
-}
-
-.joy-knob {
-  position: absolute;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #7ee8ff, #0099dd 62%, #004e78 100%);
-  border: 2.5px solid #fff;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 14px rgba(0, 210, 255, 0.58);
-  pointer-events: none;
-  transform: translate(0px, 0px);
-  transition: transform 0.06s ease-out;
-}
-
-.joy-knob.dragging {
-  transition: none;
-  background: radial-gradient(circle at 35% 30%, #fff69e, #ffae00 65%, #b35500 100%);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65), 0 0 20px rgba(255, 207, 51, 0.85);
-}
-
-.joy-label {
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-  color: rgba(255, 255, 255, 0.72);
-  text-shadow: 1px 1px 3px #000;
+  gap: 38px;
 }
 
 .t-btn {
@@ -743,14 +682,6 @@ html, body {
   margin-top: 2px;
 }
 
-.t-jump {
-  width: 54px;
-  height: 54px;
-  margin-bottom: 18px;
-  border-color: rgba(84, 255, 157, 0.9);
-  background: rgba(16, 110, 62, 0.62);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48), 0 0 12px rgba(84, 255, 157, 0.3);
-}
 .t-punch { border-color: rgba(0, 210, 255, 0.9); background: rgba(0, 95, 145, 0.64); }
 .t-kick { border-color: rgba(255, 130, 0, 0.9); background: rgba(155, 65, 0, 0.64); }
 .t-grab { border-color: rgba(190, 110, 255, 0.88); background: rgba(95, 30, 145, 0.62); }
@@ -2298,13 +2229,9 @@ body.is-touch #special-dock {
   .go-stats small { font-size: 0.58rem; }
   .modal-stack-btns { gap: 6px; margin-top: 8px; }
 
-  /* Compact joystick & touch buttons on short phone screens */
-  .touch-left-group { gap: 8px; }
-  .joy-base { width: 102px; height: 102px; }
-  .joy-knob { width: 40px; height: 40px; }
-  .joy-label { font-size: 0.52rem; }
-  .t-jump { width: 48px; height: 48px; margin-bottom: 14px; }
-  .t-btn { width: 46px; height: 46px; font-size: 0.9rem; }
+  /* Compact D-pad & touch buttons on short phone screens */
+  .t-btn { width: 46px; height: 46px; font-size: 0.95rem; }
+  .t-mid-row { gap: 34px; }
   .touch-actions { gap: 7px; }
   .touch-row { gap: 7px; }
   .t-act { width: 48px; height: 48px; }
