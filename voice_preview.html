@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KAMPUS KOMBAT — Voice Preview Studio (Maya 2 Native)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --card: rgba(18, 24, 40, 0.92);
+      --gold: #ffcf33;
+      --cyan: #00d2ff;
+      --pink: #ff4da6;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 12% 10%, rgba(255, 115, 0, 0.2), transparent 45%),
+                  radial-gradient(circle at 88% 85%, rgba(0, 195, 255, 0.18), transparent 45%),
+                  var(--bg);
+      color: #fff;
+      font-family: 'Chakra Petch', sans-serif;
+      min-height: 100vh;
+      padding: 20px 16px 60px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      align-items: center; justify-content: space-between;
+      margin-bottom: 18px; padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow { font-size: 0.72rem; letter-spacing: 3px; color: var(--cyan); font-weight: 700; }
+    h1 { font-family: 'Bangers', cursive; font-size: clamp(2rem, 5vw, 3.1rem); letter-spacing: 2px; line-height: 1; }
+    h1 span { color: var(--gold); }
+    .sub { color: rgba(255,255,255,0.75); font-size: 0.88rem; margin-top: 4px; }
+    .btn {
+      font-family: 'Bangers', cursive; letter-spacing: 1.5px; font-size: 1.05rem;
+      padding: 8px 18px; border-radius: 10px; border: 1.5px solid #fff;
+      background: linear-gradient(135deg, #ffd026, #ff8800); color: #141414;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn.secondary {
+      background: rgba(20, 28, 48, 0.9); color: #fff; border-color: var(--cyan);
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+    .status-pill {
+      margin-left: auto; font-size: 0.8rem; padding: 5px 12px; border-radius: 999px;
+      background: rgba(0, 210, 255, 0.14); border: 1px solid var(--cyan); color: #d8f6ff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 14px 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card.female { border-color: rgba(255, 77, 166, 0.45); }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sp-name { font-family: 'Bangers', cursive; font-size: 1.6rem; letter-spacing: 1px; color: var(--gold); }
+    .card.female .sp-name { color: #ff85c2; }
+    .voice-tag {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .personality { font-size: 0.78rem; color: rgba(255,255,255,0.72); line-height: 1.35; }
+    .sample {
+      background: rgba(8, 12, 22, 0.75); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 11px; padding: 9px 11px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .sample.playing { border-color: var(--gold); box-shadow: 0 0 14px rgba(255, 207, 51, 0.35); }
+    .sample-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .badge {
+      font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+      padding: 2px 7px; border-radius: 6px; background: rgba(0, 210, 255, 0.16); color: var(--cyan);
+    }
+    .badge.emo { background: rgba(255, 207, 51, 0.16); color: var(--gold); }
+    .line { font-size: 0.88rem; line-height: 1.35; color: #fff; }
+    audio { width: 100%; height: 32px; }
+    .note {
+      margin-top: 20px; padding: 12px 16px; border-radius: 12px;
+      background: rgba(255, 207, 51, 0.08); border: 1px dashed rgba(255, 207, 51, 0.45);
+      font-size: 0.82rem; color: #ffeaa7; line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">FREE OPEN-WEIGHT AI • MAYA 2 NATIVE (APACHE 2.0)</div>
+        <h1>KAMPUS KOMBAT <span>VOICE PREVIEW</span></h1>
+        <p class="sub">3 Hinglish approval samples for every fighter &amp; companion — zero browser speechSynthesis, zero paid APIs.</p>
+      </div>
+      <a class="btn secondary" href="index.html">← BACK TO GAME</a>
+    </header>
+
+    <div class="toolbar">
+      <button class="btn" id="btn-play-all">▶ PLAY ALL SAMPLES</button>
+      <button class="btn secondary" id="btn-stop">■ STOP</button>
+      <span class="status-pill" id="status">Loading manifest...</span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="note">
+      <strong>Approval Step:</strong> Listen to each character and girlfriend voice above.
+      Once you approve the voices (or tell me which character voice to swap among Maya 2 Native's 20 built-in voices),
+      I will generate the full combat dialogue library into <code>assets/audio/</code>.<br />
+      To replace any AI clip with a real friend's recording later, simply save your MP3 over the same path in <code>assets/audio/&lt;speaker&gt;/&lt;id&gt;.mp3</code>
+      and mark <code>"source": "recording"</code> in <code>assets/audio/manifest.json</code>.
+    </div>
+  </div>
+
+  <script>
+    const grid = document.getElementById('grid');
+    const statusEl = document.getElementById('status');
+    let allAudios = [];
+    let queueCancel = false;
+
+    function stopAll() {
+      queueCancel = true;
+      allAudios.forEach(({ audio, el }) => {
+        audio.pause();
+        audio.currentTime = 0;
+        el.classList.remove('playing');
+      });
+    }
+
+    async function load() {
+      try {
+        const res = await fetch('assets/audio/manifest.json', { cache: 'no-cache' });
+        const man = await res.json();
+        const speakers = man.speakers || {};
+        const clips = man.clips || {};
+        let total = 0;
+
+        for (const [spId, sp] of Object.entries(speakers)) {
+          const card = document.createElement('div');
+          card.className = 'card' + (sp.gender === 'female' ? ' female' : '');
+
+          const head = document.createElement('div');
+          head.className = 'card-head';
+          head.innerHTML = `<div class="sp-name">${sp.label}</div><div class="voice-tag">Maya 2: ${sp.voice}</div>`;
+          card.appendChild(head);
+
+          const p = document.createElement('div');
+          p.className = 'personality';
+          p.textContent = sp.personality || '';
+          card.appendChild(p);
+
+          const spEvents = clips[spId] || {};
+          for (const [cat, list] of Object.entries(spEvents)) {
+            for (const item of list) {
+              if (!item.generated) continue;
+              total += 1;
+              const box = document.createElement('div');
+              box.className = 'sample';
+              box.innerHTML = `
+                <div class="sample-top">
+                  <div>
+                    <span class="badge">${cat}</span>
+                    <span class="badge emo">${item.emotion}</span>
+                    <span class="badge" style="background:${item.source === 'maya2-native' ? 'rgba(84,255,157,0.18);color:#54ff9d' : 'rgba(180,120,255,0.18);color:#d8b4ff'}">${item.source === 'maya2-native' ? 'MAYA 2 NATIVE' : (item.source === 'recording' ? 'REAL REC' : 'FREE NEURAL')}</span>
+                  </div>
+                  <span style="font-size:0.72rem;color:rgba(255,255,255,0.6)">${item.duration ? item.duration + 's' : ''}</span>
+                </div>
+                <div style="font-size:0.68rem;color:rgba(255,255,255,0.52)">Voice: ${item.voice || sp.voice}</div>
+                <div class="line">"${item.text}"</div>
+                <audio controls preload="metadata" src="${item.url}"></audio>
+              `;
+              const audio = box.querySelector('audio');
+              audio.addEventListener('play', () => {
+                allAudios.forEach((x) => { if (x.audio !== audio) { x.audio.pause(); x.el.classList.remove('playing'); } });
+                box.classList.add('playing');
+              });
+              audio.addEventListener('ended', () => box.classList.remove('playing'));
+              audio.addEventListener('pause', () => box.classList.remove('playing'));
+              allAudios.push({ audio, el: box });
+              card.appendChild(box);
+            }
+          }
+          grid.appendChild(card);
+        }
+        statusEl.textContent = `${Object.keys(speakers).length} voices • ${total} Maya 2 Native MP3 samples ready`;
+      } catch (e) {
+        statusEl.textContent = 'Could not load assets/audio/manifest.json';
+      }
+    }
+
+    document.getElementById('btn-play-all').addEventListener('click', async () => {
+      stopAll();
+      queueCancel = false;
+      for (const item of allAudios) {
+        if (queueCancel) break;
+        item.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        await new Promise((resolve) => {
+          item.audio.onended = resolve;
+          item.audio.onerror = resolve;
+          item.audio.play().catch(resolve);
+        });
+        await new Promise((r) => setTimeout(r, 250));
+      }
+    });
+    document.getElementById('btn-stop').addEventListener('click', stopAll);
+    load();
+  </script>
+</body>
+</html>

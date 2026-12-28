@@ -1,14 +1,14 @@
 // KAMPUS KOMBAT Audio Engine
-// 1. Pre-generated AI / real recorded voice clips from assets/voices/manifest.json (ZERO runtime API calls!)
-// 2. Seamless browser SpeechSynthesis fallback for any clip not yet generated
-// 3. Procedural Web Audio SFX + Original Arcade Background Music
-// 4. Separate Master / Music / SFX / Voice volume controls
+// 1. Plays pre-generated FREE Maya 2 Native MP3 clips (or real friend recordings!) from assets/audio/
+// 2. NO paid APIs, NO subscriptions, NO browser speechSynthesis!
+// 3. Prevents overlapping dialogues + smart cooldowns to avoid repetitive spam
+// 4. Separate Master / Music / SFX / Voice volume controls + procedural SFX & BGM
 
 const DEFAULT_AUDIO = {
   master: 0.85,
   music: 0.5,
   sfx: 0.85,
-  voice: 0.92,
+  voice: 0.94,
   musicMuted: false,
   allMuted: false,
 };
@@ -23,79 +23,28 @@ class SoundFX {
     this._musicStep = 0;
     this._musicStyle = 'menu';
 
-    // Pre-generated voice asset manifest & decoded AudioBuffer cache
+    // Pre-generated audio asset manifest & decoded AudioBuffer cache
     this._manifest = null;
     this._bufferCache = new Map();     // url -> AudioBuffer | null
     this._loadingUrls = new Map();     // url -> Promise<AudioBuffer|null>
-    this._activeVoiceSource = null;    // current AudioBufferSourceNode
+    this._activeVoiceSource = null;    // strictly ONE dialogue plays at a time (no overlaps!)
+    this._activeVoiceUntil = 0;        // timestamp ms
     this._lastClipId = new Map();      // "speaker:event" -> last clip id (avoid immediate repeats)
     this._lastSpeakTime = new Map();   // key -> timestamp ms (anti-spam cooldown)
     this._activeClipCount = 0;
-    this._totalClipCount = 0;
     this._recordingCount = 0;
 
-    // Fallback browser SpeechSynthesis voices
-    this._voices = [];
-    this._voiceMap = {};
-
     this._loadSettings();
-    this._initVoices();
     this._loadVoiceManifest();
-  }
-
-  _initVoices() {
-    if (!('speechSynthesis' in window)) return;
-    const refresh = () => {
-      const list = window.speechSynthesis.getVoices() || [];
-      if (!list.length) return;
-      this._voices = list;
-      this._assignCharacterVoices(list);
-    };
-    refresh();
-    window.speechSynthesis.addEventListener?.('voiceschanged', refresh);
-    setTimeout(refresh, 400);
-    setTimeout(refresh, 1200);
-  }
-
-  _assignCharacterVoices(list) {
-    const pick = (patterns, exclude = []) => {
-      for (const p of patterns) {
-        const rx = new RegExp(p, 'i');
-        const hit = list.find((v) => !exclude.includes(v.name) && rx.test(`${v.name} ${v.lang}`));
-        if (hit) return hit;
-      }
-      return list.find((v) => !exclude.includes(v.name)) || list[0];
-    };
-
-    const used = [];
-    const take = (patterns) => {
-      const v = pick(patterns, used);
-      if (v) used.push(v.name);
-      return v;
-    };
-
-    // Distinct fallback voices for all fighters + female companions!
-    this._voiceMap = {
-      jeet:       take(['ravi', 'rishi', 'prabhat', 'en-IN.*male', 'google uk english male', 'david', 'mark', 'en-IN']),
-      jeet_gf:    take(['heera', 'swara', 'neerja', 'zira', 'samantha', 'female', 'aria', 'jenny']),
-      sumit:      take(['george', 'daniel', 'mark', 'david', 'guy', 'google us english', 'male', 'en-US']),
-      durgesh:    take(['madhur', 'hi-IN.*male', 'hindi', 'hi-IN', 'hemant', 'en-IN', 'google uk english male']),
-      durgesh_gf: take(['swara', 'heera', 'neerja', 'google हिन्दी', 'hi-IN', 'female', 'samantha']),
-      adarsh:     take(['ryan', 'alex', 'fred', 'eric', 'andrew', 'en-GB', 'en-AU', 'en-US']),
-      adarsh_gf1: take(['neerja', 'jenny', 'aria', 'zira', 'samantha', 'female']),
-      adarsh_gf2: take(['heera', 'swara', 'karen', 'victoria', 'moira', 'female']),
-      gf:         take(['heera', 'swara', 'neerja', 'zira', 'samantha', 'female', 'aria', 'jenny']),
-    };
   }
 
   async _loadVoiceManifest() {
     try {
-      const res = await fetch('assets/voices/manifest.json', { cache: 'no-cache' });
+      const res = await fetch('assets/audio/manifest.json', { cache: 'no-cache' });
       if (!res.ok) return;
       const manifest = await res.json();
       this._manifest = manifest;
 
-      let total = 0;
       let ready = 0;
       let recordings = 0;
       const preloadUrls = [];
@@ -103,25 +52,23 @@ class SoundFX {
       for (const events of Object.values(manifest.clips || {})) {
         for (const list of Object.values(events || {})) {
           for (const entry of list || []) {
-            total += 1;
             if (entry.generated && entry.url) {
               ready += 1;
               if (entry.source === 'recording') recordings += 1;
-              // Preload ready clips eagerly in the background (no API calls, purely local!)
-              if (preloadUrls.length < 48) preloadUrls.push(entry.url);
+              preloadUrls.push(entry.url);
             }
           }
         }
       }
-      this._totalClipCount = total;
       this._activeClipCount = ready;
       this._recordingCount = recordings;
-      // Pre-warm cache politely after initial render
+
+      // Politely pre-warm cache locally (zero API calls, instant playback during fights!)
       setTimeout(() => {
         preloadUrls.forEach((u) => this._fetchBuffer(u).catch(() => {}));
-      }, 900);
+      }, 600);
     } catch {
-      // Manifest absent — silently continue using fallback voices
+      // Manifest missing — stay silent (NO browser speechSynthesis!)
     }
   }
 
@@ -155,13 +102,12 @@ class SoundFX {
   }
 
   getVoiceDebugSummary() {
-    const base = `Clips ready: ${this._activeClipCount}/${this._totalClipCount}` +
-      (this._recordingCount ? ` (${this._recordingCount} real recordings)` : '') +
-      (this._activeClipCount === 0 ? ' — fallback SpeechSynthesis active until Sarvam clips are generated' : '');
-    const voices = Object.entries(this._voiceMap)
-      .filter(([k]) => ['jeet', 'sumit', 'durgesh', 'adarsh', 'gf'].includes(k))
-      .map(([k, v]) => `${k}: ${v ? v.name : 'default'}`);
-    return [base, ...voices];
+    const provider = this._manifest?.provider || 'maya2-native';
+    const base = `Engine: ${provider} (FREE, no speechSynthesis) | MP3 samples ready: ${this._activeClipCount}` +
+      (this._recordingCount ? ` (${this._recordingCount} real recordings)` : '');
+    const spList = Object.entries(this._manifest?.speakers || {})
+      .map(([k, v]) => `${k}: ${v.voice || 'custom'}`);
+    return [base, ...spList];
   }
 
   _loadSettings() {
@@ -236,12 +182,10 @@ class SoundFX {
       if (this._activeVoiceSource) {
         this._activeVoiceSource.stop();
         this._activeVoiceSource.disconnect();
-        this._activeVoiceSource = null;
       }
     } catch {}
-    try {
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
-    } catch {}
+    this._activeVoiceSource = null;
+    this._activeVoiceUntil = 0;
   }
 
   _sfxGain(base) {
@@ -295,15 +239,26 @@ class SoundFX {
     src.stop(now + dur + 0.02);
   }
 
-  // Pick a non-repeating clip entry from manifest.json
+  // Pick a non-repeating clip entry from assets/audio/manifest.json
   _pickManifestClip(speaker, eventKey) {
-    const list = this._manifest?.clips?.[speaker]?.[eventKey];
+    const spEvents = this._manifest?.clips?.[speaker];
+    if (!spEvents) return null;
+    // Try exact event first; for sample approval phase, fall back gracefully only if the speaker has a matching key line!
+    let list = spEvents[eventKey];
+    if (!list || !list.length) {
+      if (eventKey === 'intro' || eventKey === 'comboFinisher') list = spEvents.select;
+      else if (eventKey === 's1' || eventKey === 's2' || eventKey === 's3') list = spEvents.s3 || spEvents.s2 || spEvents.s1;
+      else if (eventKey === 'superStart' || eventKey === 'superHit') list = spEvents.superStart || spEvents.s3 || spEvents.victory;
+      else if (eventKey === 's3Gf' || eventKey === 's1Companion') list = spEvents.s3Gf || spEvents.superGf || spEvents.select;
+      else if (eventKey === 'superGf') list = spEvents.superGf || spEvents.s3Gf || spEvents.select;
+    }
     if (!list || !list.length) return null;
     const ready = list.filter((e) => e.generated && e.url);
-    const pool = ready.length ? ready : list;
+    if (!ready.length) return null;
+
     const key = `${speaker}:${eventKey}`;
     const lastId = this._lastClipId.get(key);
-    const candidates = pool.length > 1 ? pool.filter((e) => e.id !== lastId) : pool;
+    const candidates = ready.length > 1 ? ready.filter((e) => e.id !== lastId) : ready;
     const chosen = candidates[Math.floor(Math.random() * candidates.length)];
     this._lastClipId.set(key, chosen.id);
     return chosen;
@@ -313,22 +268,30 @@ class SoundFX {
     const ctx = this.ensureContext();
     if (!ctx || !this.voiceGain) return false;
     this._syncVoiceGain();
+    const now = performance.now();
+    // Prevent overlapping dialogues!
+    if (!interrupt && this._activeVoiceSource && now < this._activeVoiceUntil) {
+      return false;
+    }
     if (interrupt) this.stopVoice();
     const src = ctx.createBufferSource();
     src.buffer = buf;
     src.connect(this.voiceGain);
     this._activeVoiceSource = src;
+    this._activeVoiceUntil = now + buf.duration * 1000;
     src.onended = () => {
-      if (this._activeVoiceSource === src) this._activeVoiceSource = null;
+      if (this._activeVoiceSource === src) {
+        this._activeVoiceSource = null;
+        this._activeVoiceUntil = 0;
+      }
     };
     src.start();
     return true;
   }
 
   /**
-   * Primary combat/UI voice trigger!
-   * Plays pre-generated AI or real recorded MP3/WAV from assets/voices/ if available,
-   * otherwise falls back gracefully to SpeechSynthesis with zero errors and zero API calls.
+   * Play a pre-generated Maya 2 Native (or real recorded) MP3 clip from assets/audio/.
+   * Never calls paid APIs and NEVER uses browser speechSynthesis!
    */
   playEvent(speaker, eventKey, fallbackText = '', { interrupt = false, chance = 1.0, cooldownMs = 0 } = {}) {
     if (this.settings.allMuted || this.settings.voice * this.settings.master < 0.05) return fallbackText;
@@ -337,65 +300,31 @@ class SoundFX {
     const now = performance.now();
     const cdKey = cooldownMs > 0 ? `${speaker}:${eventKey}` : null;
     if (cdKey && now - (this._lastSpeakTime.get(cdKey) || 0) < cooldownMs) return fallbackText;
-    if (cdKey) this._lastSpeakTime.set(cdKey, now);
+
+    // Never interrupt an active voice unless explicitly requested
+    if (!interrupt && this._activeVoiceSource && now < this._activeVoiceUntil) return fallbackText;
 
     const entry = this._pickManifestClip(speaker, eventKey);
-    const spokenText = entry?.text || fallbackText;
+    if (!entry) return fallbackText;
 
-    if (entry && entry.generated && entry.url) {
-      const cached = this._bufferCache.get(entry.url);
-      if (cached) {
-        this._playBuffer(cached, interrupt);
-        return spokenText;
-      }
-      if (cached === undefined) {
-        this._fetchBuffer(entry.url).then((buf) => {
-          if (buf) this._playBuffer(buf, interrupt);
-          else if (spokenText) this.speak(spokenText, { profile: speaker, interrupt });
-        });
-        return spokenText;
-      }
+    if (cdKey) this._lastSpeakTime.set(cdKey, now);
+    const labelText = entry.text || fallbackText;
+
+    const cached = this._bufferCache.get(entry.url);
+    if (cached) {
+      this._playBuffer(cached, interrupt);
+      return labelText;
     }
-
-    if (spokenText) this.speak(spokenText, { profile: speaker, interrupt });
-    return spokenText;
+    if (cached === undefined) {
+      this._fetchBuffer(entry.url).then((buf) => {
+        if (buf) this._playBuffer(buf, interrupt);
+      });
+    }
+    return labelText;
   }
 
-  // Fallback browser SpeechSynthesis playback (used until pre-generated AI/real clips are added)
-  speak(text, { pitch = 1.0, rate = 1.05, interrupt = false, profile = 'jeet' } = {}) {
-    if (!text || this.settings.allMuted || this.settings.voice * this.settings.master < 0.05) return;
-    if (!('speechSynthesis' in window)) return;
-    try {
-      if (!this._voices.length) this._initVoices();
-      if (interrupt) window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-
-      const assigned = this._voiceMap[profile] || this._voiceMap.gf;
-      if (assigned) {
-        u.voice = assigned;
-        u.lang = assigned.lang || 'en-IN';
-      } else {
-        u.lang = 'en-IN';
-      }
-
-      const profileTune = {
-        jeet:       { pitch: 1.04, rate: 1.12 },
-        jeet_gf:    { pitch: 1.38, rate: 1.14 },
-        sumit:      { pitch: 0.56, rate: 0.92 },
-        durgesh:    { pitch: 1.14, rate: 1.08 },
-        durgesh_gf: { pitch: 1.36, rate: 1.08 },
-        adarsh:     { pitch: 1.22, rate: 1.16 },
-        adarsh_gf1: { pitch: 1.46, rate: 1.18 },
-        adarsh_gf2: { pitch: 1.28, rate: 1.06 },
-        gf:         { pitch: 1.38, rate: 1.12 },
-      }[profile] || { pitch, rate };
-
-      u.pitch = profileTune.pitch ?? pitch;
-      u.rate = profileTune.rate ?? rate;
-      u.volume = Math.min(1, this.settings.master * this.settings.voice);
-      window.speechSynthesis.speak(u);
-    } catch {}
-  }
+  // Kept as a no-op alias so no legacy caller ever triggers browser speechSynthesis
+  speak() {}
 
   // Original procedural arcade background music loop (Indian percussion + synth groove!)
   startMusic(style = 'menu') {

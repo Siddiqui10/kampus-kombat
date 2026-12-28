@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { ROSTER, ARENAS, UNLOCK_RULES, createCustomFighter, pickCatchphrase, pickVoiceLine } from './roster.js?v=8';
 import { ArenaManager } from './arena3d.js';
 import { VFXManager } from './vfx.js?v=8';
-import { FightingEngine } from './engine.js?v=9';
-import { sfx } from './audio.js?v=2';
+import { FightingEngine } from './engine.js?v=10';
+import { sfx } from './audio.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 
@@ -695,17 +695,17 @@ $('btn-open-settings').addEventListener('click', () => {
 $('btn-test-voices').addEventListener('click', () => {
   sfx.ensureContext();
   const samples = [
-    ['jeet',       'select',      'Bullet Baba taiyaar hai!'],
-    ['jeet_gf',    'superGf',     'Chalo, uda do sabko! Woo-hoo!'],
-    ['sumit',      's3',          'Bhai, Lucknow chalte hai!'],
-    ['durgesh',    's2',          'Arre yeh semicolon kahan gaya?!'],
-    ['durgesh_gf', 's3Gf',        'E suno ji! Humse baat karo pehle!'],
-    ['adarsh',     'superStart',  'Ek nahi, do-do! Double trouble!'],
-    ['adarsh_gf1', 's1Companion', 'Coming baby! Pink power ready!'],
-    ['adarsh_gf2', 's3Gf',        'Excuse me?! Pehle maine message kiya tha!'],
+    ['jeet',       'select'],
+    ['jeet_gf',    'superGf'],
+    ['sumit',      'select'],
+    ['durgesh',    'select'],
+    ['durgesh_gf', 'select'],
+    ['adarsh',     'select'],
+    ['adarsh_gf1', 'select'],
+    ['adarsh_gf2', 'select'],
   ];
-  samples.forEach(([speaker, eventKey, fallback], i) => {
-    setTimeout(() => sfx.playEvent(speaker, eventKey, fallback, { interrupt: false }), i * 2400);
+  samples.forEach(([speaker, eventKey], i) => {
+    setTimeout(() => sfx.playEvent(speaker, eventKey, '', { interrupt: true }), i * 3800);
   });
 });
 $('btn-close-settings').addEventListener('click', () => $('modal-settings').classList.add('hidden'));

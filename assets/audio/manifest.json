@@ -1,0 +1,396 @@
+{
+  "version": 2,
+  "provider": "maya2-native + edge-tts-neural (free)",
+  "license": "Free / Apache-2.0 Maya 2 Native clips preserved",
+  "mode": "samples_for_approval",
+  "speakers": {
+    "jeet": {
+      "label": "Jeet – Bullet Baba",
+      "gender": "male",
+      "voice": "Siddhant",
+      "lang": "hi",
+      "personality": "Young Indian male, confident, energetic, North Indian biker Hinglish"
+    },
+    "jeet_gf": {
+      "label": "Jeet's GF (Pillion Queen)",
+      "gender": "female",
+      "voice": "Charvi",
+      "lang": "hi",
+      "personality": "Playful, energetic young Indian female cheering on the Bullet"
+    },
+    "sumit": {
+      "label": "Sumit – Dumbbell Destroyer",
+      "gender": "male",
+      "voice": "Abhay",
+      "lang": "hi",
+      "personality": "Loud, funny, overconfident gym bro with comic shouting"
+    },
+    "durgesh": {
+      "label": "Durgesh – Distracted Coder",
+      "gender": "male",
+      "voice": "Ritvik",
+      "lang": "hi",
+      "personality": "Funny, slightly confused, relatable Indian engineering student"
+    },
+    "durgesh_gf": {
+      "label": "Durgesh's Bihari GF",
+      "gender": "female",
+      "voice": "Ishwari",
+      "lang": "hi",
+      "personality": "Expressive Bihari-influenced Hindi accent, playful & dramatic"
+    },
+    "adarsh": {
+      "label": "Adarsh – Double Trouble",
+      "gender": "male",
+      "voice": "Satvik",
+      "lang": "hi",
+      "personality": "Playful, dramatic, charming college Romeo with 2 girlfriends"
+    },
+    "adarsh_gf1": {
+      "label": "Adarsh's GF 1 (Pink Energy)",
+      "gender": "female",
+      "voice": "Ahana",
+      "lang": "hi",
+      "personality": "Bright, bubbly, super energetic young Indian female"
+    },
+    "adarsh_gf2": {
+      "label": "Adarsh's GF 2 (Purple Energy)",
+      "gender": "female",
+      "voice": "Vrinda",
+      "lang": "hi",
+      "personality": "Bold, distinct, jealous-funny assertive Indian female"
+    }
+  },
+  "clips": {
+    "jeet": {
+      "select": [
+        {
+          "id": "select_1",
+          "url": "assets/audio/jeet/select_1.mp3",
+          "category": "select",
+          "emotion": "confident",
+          "text": "Side ho jao, Bullet aa rahi hai! 350 CC ka asli baap!",
+          "tts": "अरे ओये! साइड हो जाओ, Bullet आ रही है! 350 CC का असली बाप!",
+          "duration": 6.2,
+          "voice": "Siddhant",
+          "source": "maya2-native",
+          "generated": true
+        }
+      ],
+      "s3": [
+        {
+          "id": "s3_1",
+          "url": "assets/audio/jeet/s3_1.mp3",
+          "category": "s3",
+          "emotion": "excitement",
+          "text": "Arre pyaar bhi hai, power bhi hai! Full throttle, jaan!",
+          "tts": "अरे प्यार भी है, power भी है! चल जान, full throttle मारते हैं!",
+          "duration": 4.2,
+          "voice": "Siddhant",
+          "source": "maya2-native",
+          "generated": true
+        }
+      ],
+      "victory": [
+        {
+          "id": "victory_1",
+          "url": "assets/audio/jeet/victory_1.mp3",
+          "category": "victory",
+          "emotion": "laughter",
+          "text": "Ha ha! Dekha Bullet ka jalwa? Bike puncture kar di kya teri?",
+          "tts": "हा हा! देखा Bullet का जलवा? अरे भाई, तेरी हवा निकाल दी आज!",
+          "voice": "hi-IN-MadhurNeural (+6Hz, +10%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ]
+    },
+    "jeet_gf": {
+      "companion_select": [
+        {
+          "id": "select_1",
+          "url": "assets/audio/jeet_gf/select_1.mp3",
+          "category": "companion_select",
+          "emotion": "playful",
+          "text": "Woo-hoo! Bullet pe baith ke sabko uda denge aaj!",
+          "tts": "Woo-hoo! Bullet pe baith ke sabko uda denge aaj!",
+          "voice": "en-IN-NeerjaExpressiveNeural (+10Hz, +12%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ],
+      "superGf": [
+        {
+          "id": "superGf_1",
+          "url": "assets/audio/jeet_gf/superGf_1.mp3",
+          "category": "superGf",
+          "emotion": "excitement",
+          "text": "Chalo jaan, uda do! Full speed, main peeche hoon!",
+          "tts": "Chalo jaan, uda do! Full speed, main peeche hoon!",
+          "voice": "en-IN-NeerjaExpressiveNeural (+10Hz, +12%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ],
+      "gf_interaction": [
+        {
+          "id": "idle_1",
+          "url": "assets/audio/jeet_gf/idle_1.mp3",
+          "category": "gf_interaction",
+          "emotion": "teasing",
+          "text": "Oye hero, stunt mat maro zyada, pehle isko harao!",
+          "tts": "Oye hero, stunt mat maro zyada, pehle isko harao!",
+          "voice": "en-IN-NeerjaExpressiveNeural (+10Hz, +12%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ]
+    },
+    "sumit": {
+      "select": [
+        {
+          "id": "select_1",
+          "url": "assets/audio/sumit/select_1.mp3",
+          "category": "select",
+          "emotion": "loud_comic",
+          "text": "Bhaiiii, LUCKNOW CHALTE HAI! Warm-up abhi shuru hua hai!",
+          "tts": "भाईईई! Lucknow चलते हैं! अरे तेरा warm-up अभी शुरू हुआ है!",
+          "voice": "hi-IN-MadhurNeural (-18Hz, -2%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ],
+      "s2": [
+        {
+          "id": "s2_1",
+          "url": "assets/audio/sumit/s2_1.mp3",
+          "category": "s2",
+          "emotion": "excitement",
+          "text": "Protein ki kami nahi hai! Utha ke patak dunga!",
+          "tts": "अरे protein की कमी नहीं है! अभी उठा के पटक दूँगा!",
+          "voice": "hi-IN-MadhurNeural (-18Hz, -2%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ],
+      "victory": [
+        {
+          "id": "victory_1",
+          "url": "assets/audio/sumit/victory_1.mp3",
+          "category": "victory",
+          "emotion": "laughter",
+          "text": "Ha ha! Gym mein aaja bhai, asli power pata chalegi!",
+          "tts": "हा हा हा! Gym में आजा भाई, असली power पता चलेगी!",
+          "voice": "hi-IN-MadhurNeural (-18Hz, -2%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ]
+    },
+    "durgesh": {
+      "select": [
+        {
+          "id": "select_1",
+          "url": "assets/audio/durgesh/select_1.mp3",
+          "category": "select",
+          "emotion": "confused_funny",
+          "text": "Aaj toh coding complete karni hai... bhai, assignment pending hai!",
+          "tts": "Aaj toh coding complete karni hai... bhai, assignment pending hai!",
+          "voice": "en-IN-PrabhatNeural (+4Hz, +8%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ],
+      "s2": [
+        {
+          "id": "s2_1",
+          "url": "assets/audio/durgesh/s2_1.mp3",
+          "category": "s2",
+          "emotion": "frustrated_funny",
+          "text": "Arre yeh semicolon kahan gaya?! Error aa gaya phir se!",
+          "tts": "Arre yeh semicolon kahan gaya?! Error aa gaya phir se!",
+          "voice": "en-IN-PrabhatNeural (+4Hz, +8%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ],
+      "superStart": [
+        {
+          "id": "superStart_1",
+          "url": "assets/audio/durgesh/superStart_1.mp3",
+          "category": "superStart",
+          "emotion": "funny_panic",
+          "text": "Coding baad mein, girlfriend pehle! Dimag ghoom gaya!",
+          "tts": "Coding baad mein, girlfriend pehle! Dimag ghoom gaya!",
+          "voice": "en-IN-PrabhatNeural (+4Hz, +8%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ]
+    },
+    "durgesh_gf": {
+      "companion_select": [
+        {
+          "id": "select_1",
+          "url": "assets/audio/durgesh_gf/select_1.mp3",
+          "category": "companion_select",
+          "emotion": "bihari_playful",
+          "text": "E suno ji! Humse baat karo pehle, coding baad mein kariyega!",
+          "tts": "ए सुनो जी! हमसे बात करो पहिले, coding बाद में करिएगा!",
+          "voice": "hi-IN-SwaraNeural (+4Hz, +4%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ],
+      "s3Gf": [
+        {
+          "id": "s3Gf_1",
+          "url": "assets/audio/durgesh_gf/s3Gf_1.mp3",
+          "category": "s3Gf",
+          "emotion": "dramatic_cute",
+          "text": "Arre babu! Phone kaahe nahi utha rahe? Laptop band karo!",
+          "tts": "अरे बाबू! Phone काहे नहीं उठा रहे? पहले laptop बंद करो!",
+          "voice": "hi-IN-SwaraNeural (+4Hz, +4%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ],
+      "gf_interaction": [
+        {
+          "id": "idle_1",
+          "url": "assets/audio/durgesh_gf/idle_1.mp3",
+          "category": "gf_interaction",
+          "emotion": "teasing",
+          "text": "Ka ji, assignment zaroori hai ki hum? Jaldi bataiye!",
+          "tts": "का जी, assignment ज़रूरी है कि हम? जल्दी बताइए!",
+          "voice": "hi-IN-SwaraNeural (+4Hz, +4%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ]
+    },
+    "adarsh": {
+      "select": [
+        {
+          "id": "select_1",
+          "url": "assets/audio/adarsh/select_1.mp3",
+          "category": "select",
+          "emotion": "dramatic_cocky",
+          "text": "Ek girlfriend se kya hoga? Dono meri jaan, dono meri shaan!",
+          "tts": "Ek girlfriend se kya hoga? Dono meri jaan, dono meri shaan!",
+          "voice": "en-IN-PrabhatNeural (+14Hz, +14%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ],
+      "s1": [
+        {
+          "id": "s1_1",
+          "url": "assets/audio/adarsh/s1_1.mp3",
+          "category": "s1",
+          "emotion": "funny_panic",
+          "text": "Baby, help! Dono aa jao jaldi, relationship complicated hai!",
+          "tts": "Baby, help! Dono aa jao jaldi, relationship complicated hai!",
+          "voice": "en-IN-PrabhatNeural (+14Hz, +14%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ],
+      "victory": [
+        {
+          "id": "victory_1",
+          "url": "assets/audio/adarsh/victory_1.mp3",
+          "category": "victory",
+          "emotion": "laughter",
+          "text": "Ha ha! Single log peeche hatt jao, Double Trouble jeet gaya!",
+          "tts": "Ha ha! Single log peeche hatt jao, Double Trouble jeet gaya!",
+          "voice": "en-IN-PrabhatNeural (+14Hz, +14%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ]
+    },
+    "adarsh_gf1": {
+      "companion_select": [
+        {
+          "id": "select_1",
+          "url": "assets/audio/adarsh_gf1/select_1.mp3",
+          "category": "companion_select",
+          "emotion": "bubbly",
+          "text": "Coming baby! Pink power full ready hai, tension mat lo!",
+          "tts": "Coming baby! Pink power full ready hai, tension mat lo!",
+          "voice": "en-IN-NeerjaExpressiveNeural (+18Hz, +15%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ],
+      "s3Gf": [
+        {
+          "id": "s3Gf_1",
+          "url": "assets/audio/adarsh_gf1/s3Gf_1.mp3",
+          "category": "s3Gf",
+          "emotion": "jealous_cute",
+          "text": "Oye! Adarsh sirf mere saath coffee pe jaayega, samjhi?",
+          "tts": "Oye! Adarsh sirf mere saath coffee pe jaayega, samjhi?",
+          "voice": "en-IN-NeerjaExpressiveNeural (+18Hz, +15%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ],
+      "superGf": [
+        {
+          "id": "superGf_1",
+          "url": "assets/audio/adarsh_gf1/superGf_1.mp3",
+          "category": "superGf",
+          "emotion": "excitement",
+          "text": "Yay! Pink heart blast! Chalo dono milke udha dete hain!",
+          "tts": "Yay! Pink heart blast! Chalo dono milke udha dete hain!",
+          "voice": "en-IN-NeerjaExpressiveNeural (+18Hz, +15%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ]
+    },
+    "adarsh_gf2": {
+      "companion_select": [
+        {
+          "id": "select_1",
+          "url": "assets/audio/adarsh_gf2/select_1.mp3",
+          "category": "companion_select",
+          "emotion": "assertive",
+          "text": "Hatt jao sab! Main sambhaal lungi, seedha knockout!",
+          "tts": "हट जाओ सब! मैं सम्भाल लूँगी, सीधा knockout मारती हूँ!",
+          "voice": "hi-IN-SwaraNeural (-10Hz, +9%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ],
+      "s3Gf": [
+        {
+          "id": "s3Gf_1",
+          "url": "assets/audio/adarsh_gf2/s3Gf_1.mp3",
+          "category": "s3Gf",
+          "emotion": "jealous_sassy",
+          "text": "Excuse me?! Pehle maine message kiya tha usko, line mein lago!",
+          "tts": "Excuse me? पहिले मैंने message किया था उसको, line में लगो!",
+          "voice": "hi-IN-SwaraNeural (-10Hz, +9%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ],
+      "superGf": [
+        {
+          "id": "superGf_1",
+          "url": "assets/audio/adarsh_gf2/superGf_1.mp3",
+          "category": "superGf",
+          "emotion": "shouting",
+          "text": "Purple storm ready! Ab khatam kar do isko!",
+          "tts": "Purple storm ready! अब ख़त्म कर दो इसको!",
+          "voice": "hi-IN-SwaraNeural (-10Hz, +9%)",
+          "source": "edge-tts-free",
+          "generated": true
+        }
+      ]
+    }
+  }
+}
