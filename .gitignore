@@ -3,3 +3,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 assets/characters/*_photo.png
+.env
+*.env
+assets/voices/.cache.json

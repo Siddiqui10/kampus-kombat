@@ -241,9 +241,8 @@ export class FightingEngine {
     if (this.ui.setTicker) this.ui.setTicker(`${roundLabel}: ${bossNote} — Public full josh mein!`);
     sfx.roundBell();
 
-    // Intro voice line for P1!
-    const line = pickVoiceLine(this._p1Config, 'intro');
-    if (line) sfx.speak(line, { pitch: this._p1Config.voices?.pitch, rate: this._p1Config.voices?.rate, interrupt: true });
+    // Intro voice line for P1 (plays pre-generated AI/recording clip first, fallback SpeechSynthesis!)
+    this._speakEvent(f1, 'intro', true);
   }
 
   togglePause() {
@@ -256,10 +255,9 @@ export class FightingEngine {
     return ['idle', 'walkFwd', 'walkBack', 'crouch', 'block'].includes(f.state);
   }
 
-  _speakEvent(f, key, interrupt = false) {
-    const line = pickVoiceLine(f.config, key);
-    if (line) sfx.speak(line, { profile: f.config.id, pitch: f.config.voices?.pitch || 1.0, rate: f.config.voices?.rate || 1.04, interrupt });
-    return line;
+  _speakEvent(f, key, interrupt = false, opts = {}) {
+    const fallback = pickVoiceLine(f.config, key) || '';
+    return sfx.playEvent(f.config.id, key, fallback, { interrupt, ...opts });
   }
 
   _canUseSpecial(f, slot) {
@@ -345,8 +343,8 @@ export class FightingEngine {
         this._applyHit(f, t, { dmg: d, meter: 6, kb: 6.4, launchY: 4.6, knockdown: true, isHeavy: true }, p, c);
       });
       this.vfx.spawnHeartBurst(new THREE.Vector3(f.x - f.facing * 0.7, f.y + 2.0, 0), '#ff4da6', 14, 1.1);
-      this.vfx.spawnCallout(new THREE.Vector3(f.x, f.y + 2.8, 0), this._speakEvent(f, 's3') || 'GF Call!', 'heavy');
-      setTimeout(() => sfx.speak('Humse baat karo pehle!', { profile: 'gf' }), 360);
+      this.vfx.spawnCallout(new THREE.Vector3(f.x, f.y + 2.8, 0), this._speakEvent(f, 's3', true) || 'GF Call!', 'heavy');
+      setTimeout(() => sfx.playEvent('durgesh_gf', 's3Gf', 'E suno ji! Humse baat karo pehle!'), 380);
       if (this.ui.setTicker) this.ui.setTicker('BREAKING: DURGESH ki Bihari GF ka call aa gaya! Coding ruki!');
     // ADARSH – Double Trouble
     } else if (moveName === 'doubleCall') {
@@ -358,17 +356,20 @@ export class FightingEngine {
       this.vfx.spawnHeartProjectile(new THREE.Vector3(origin.x, origin.y - 0.15, 0), f.facing, '#b44dff', f.side, 11.2, 9, (t, d, c, p) => {
         this._applyHit(f, t, { dmg: d, meter: 4, kb: 3.2, hitstun: 0.3, isHeavy: false }, p, c);
       });
-      this.vfx.spawnCallout(new THREE.Vector3(f.x, f.y + 2.8, 0), this._speakEvent(f, 's1') || 'Baby, help!', 'heavy');
-      setTimeout(() => sfx.speak('Coming!', { profile: 'gf' }), 260);
+      this.vfx.spawnCallout(new THREE.Vector3(f.x, f.y + 2.8, 0), this._speakEvent(f, 's1', true) || 'Baby, help!', 'heavy');
+      setTimeout(() => sfx.playEvent('adarsh_gf1', 's1Companion', 'Coming baby! Pink power ready!'), 300);
+      setTimeout(() => sfx.playEvent('adarsh_gf2', 's1Companion', 'Hatt jao, main sambhaal lungi!'), 850);
     } else if (moveName === 'loveTriangle') {
       sfx.portalChime();
       this.vfx.spawnLoveTriangleRush(opp.x);
-      this.vfx.spawnCallout(new THREE.Vector3(opp.x, opp.y + 2.6, 0), this._speakEvent(f, 's2') || 'LOVE TRIANGLE!', 'heavy');
+      this.vfx.spawnCallout(new THREE.Vector3(opp.x, opp.y + 2.6, 0), this._speakEvent(f, 's2', true) || 'LOVE TRIANGLE!', 'heavy');
     } else if (moveName === 'jealousyAttack') {
       sfx.portalChime(); sfx.notifPing();
       this.vfx.spawnLoveTriangleRush(opp.x);
       this.vfx.spawnHeartBurst(new THREE.Vector3(opp.x, opp.y + 1.5, 0), '#ff2e88', 20, 1.4);
-      this.vfx.spawnCallout(new THREE.Vector3(f.x, f.y + 2.9, 0), this._speakEvent(f, 's3') || 'JEALOUSY ATTACK!', 'heavy');
+      this.vfx.spawnCallout(new THREE.Vector3(f.x, f.y + 2.9, 0), this._speakEvent(f, 's3', true) || 'JEALOUSY ATTACK!', 'heavy');
+      setTimeout(() => sfx.playEvent('adarsh_gf1', 's3Gf', 'Oye! Adarsh sirf mere saath coffee pe jayega!'), 380);
+      setTimeout(() => sfx.playEvent('adarsh_gf2', 's3Gf', 'Excuse me?! Pehle maine message kiya tha!'), 1250);
       if (this.ui.setTicker) this.ui.setTicker('BREAKING: ADARSH ki dono GFs mein jhagda — opponent phas gaya!');
     } else {
       this.vfx.spawnCallout(new THREE.Vector3(f.x, f.y + 2.7, 0), phrase, 'heavy');
@@ -389,20 +390,24 @@ export class FightingEngine {
 
     if (moveName === 'jab1' || moveName === 'lowPunch') {
       f.comboChain.push(moveName === 'lowPunch' ? 'LJ' : 'J'); f.comboWindow = 0.52; f.vx = f.facing * 1.4; sfx.whoosh();
+      this._speakEvent(f, 'punch', false, { chance: 0.35, cooldownMs: 1800 });
     } else if (moveName === 'jab2') {
       f.comboChain.push('J'); f.comboWindow = 0.52; f.vx = f.facing * 1.9; sfx.whoosh();
     } else if (moveName === 'uppercut') {
       f.comboChain = []; f.comboWindow = 0; f.vx = f.facing * 2.5; f.vy = 4.2; sfx.whoosh();
-      this._speakEvent(f, 'comboFinisher');
+      this._speakEvent(f, 'comboFinisher', true);
     } else if (moveName === 'kick') {
       f.comboChain.push('K'); f.comboWindow = 0.52; f.vx = f.facing * 1.6; sfx.whoosh();
+      this._speakEvent(f, 'kick', false, { chance: 0.42, cooldownMs: 1800 });
     } else if (moveName === 'kick2') {
       f.comboChain = []; f.comboWindow = 0; f.vx = f.facing * 2.2; sfx.whoosh();
-      this._speakEvent(f, 'comboFinisher');
+      this._speakEvent(f, 'comboFinisher', true);
     } else if (moveName === 'sweep' || moveName === 'airKick') {
       f.vx = moveName === 'airKick' ? f.vx : f.facing * 1.6; sfx.whoosh();
+      this._speakEvent(f, 'kick', false, { chance: 0.35, cooldownMs: 2000 });
     } else if (moveName === 'grab') {
       f.vx = f.facing * 3.4; sfx.grab();
+      this._speakEvent(f, 'grab', false, { chance: 0.78, cooldownMs: 1400 });
     } else if (moveName === 'super') {
       this.stats[f.side].supers += 1;
       this.superFocusSide = f.side;
@@ -415,22 +420,21 @@ export class FightingEngine {
 
       if (f.config.id === 'jeet') {
         sfx.bulletRev();
-        const l1 = pickVoiceLine(f.config, 'superStart');
-        const l2 = pickVoiceLine(f.config, 'superGf');
-        if (l1) sfx.speak(l1, { profile: 'jeet', interrupt: true });
-        if (l2) setTimeout(() => sfx.speak(l2, { profile: 'gf' }), 420);
+        this._speakEvent(f, 'superStart', true);
+        setTimeout(() => sfx.playEvent('jeet_gf', 'superGf', 'Chalo, uda do sabko! Woo-hoo!'), 650);
       } else if (f.config.id === 'sumit') {
         sfx.dumbbellClang();
         this._speakEvent(f, 'superStart', true);
       } else if (f.config.id === 'durgesh') {
         sfx.desiDhol();
         sfx.portalChime();
-        const gfLine = pickVoiceLine(f.config, 'superGf') || 'Humse baat karo pehle!';
-        sfx.speak(gfLine, { profile: 'gf', interrupt: true });
-        setTimeout(() => sfx.speak('Coding baad mein, girlfriend pehle!', { profile: 'durgesh' }), 520);
+        sfx.playEvent('durgesh_gf', 'superGf', 'Humse baat karo pehle! Coding toh kal bhi ho jaayega!', { interrupt: true });
+        setTimeout(() => this._speakEvent(f, 'superStart', false), 750);
       } else if (f.config.id === 'adarsh') {
         sfx.portalChime();
         this._speakEvent(f, 'superStart', true);
+        setTimeout(() => sfx.playEvent('adarsh_gf1', 'superGf', 'Pink heart blast! Chalo udha do!'), 650);
+        setTimeout(() => sfx.playEvent('adarsh_gf2', 'superGf', 'Purple storm! Khatam kar do isko!'), 1350);
       }
       sfx.superActivate();
       this.vfx.spawnCallout(new THREE.Vector3(f.x, f.y + 3.0, 0), f.config.superName, 'super');
@@ -519,6 +523,7 @@ export class FightingEngine {
       this.hitstop = 0.06;
       if (this.cameraShakeEnabled) this.shake = Math.max(this.shake, 0.14);
       sfx.block();
+      this._speakEvent(defender, 'block', false, { chance: 0.38, cooldownMs: 2400 });
       this.vfx.spawnBlockFlash(hitPos);
       this.vfx.spawnCallout(hitPos, def.isSuper ? 'SUPER BLOCK!' : 'GUARD!', 'block');
       return;
@@ -582,6 +587,7 @@ export class FightingEngine {
     if (def.isSuper) sfx.superImpact();
     else if (def.isHeavy) sfx.hitHeavy();
     else sfx.hitLight();
+    this._speakEvent(defender, 'hit', false, { chance: def.isHeavy ? 0.45 : 0.25, cooldownMs: 2400 });
 
     this.vfx.spawnHitSparks(hitPos, sparkColor || '#ffdf40', def.isHeavy ? 20 : 12, def.isHeavy ? 1.35 : 0.95);
     const codingWords = ['404!', 'BUG!', 'CTRL+Z!', 'SYNTAX!', 'CRASH!'];
@@ -851,6 +857,7 @@ export class FightingEngine {
           winner.state = 'victory';
           sfx.victoryFanfare();
           this._speakEvent(winner, 'victory', true);
+          setTimeout(() => this._speakEvent(loser, 'defeat', false), 2200);
           this.vfx.spawnConfetti(new THREE.Vector3(winner.x, 3, 0), 60);
           this.ui.showGameOver(winner, loser, this.wins, this.mode, this.stats);
         } else {

@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { ROSTER, ARENAS, UNLOCK_RULES, createCustomFighter, pickCatchphrase, pickVoiceLine } from './roster.js?v=8';
 import { ArenaManager } from './arena3d.js';
 import { VFXManager } from './vfx.js?v=8';
-import { FightingEngine } from './engine.js?v=8';
-import { sfx } from './audio.js';
+import { FightingEngine } from './engine.js?v=9';
+import { sfx } from './audio.js?v=2';
 
 const $ = (id) => document.getElementById(id);
 
@@ -556,7 +556,7 @@ function renderRosterGrid() {
     card.addEventListener('click', () => {
       sfx.click();
       const line = pickVoiceLine(f, 'select');
-      if (line) sfx.speak(line, { profile: f.id, interrupt: true });
+      sfx.playEvent(f.id, 'select', line || '', { interrupt: true });
       if (state.pickTurn === 'p1') { state.p1Id = f.id; state.pickTurn = 'p2'; }
       else { state.p2Id = f.id; state.pickTurn = 'p1'; }
       renderRosterGrid();
@@ -601,7 +601,7 @@ function renderRosterInspector() {
       state.rosterInspectId = item.id;
       renderRosterInspector();
       const line = pickVoiceLine(item, 'select');
-      if (line) sfx.speak(line, { profile: item.id, interrupt: true });
+      sfx.playEvent(item.id, 'select', line || '', { interrupt: true });
     });
     cards.appendChild(c);
   }
@@ -636,7 +636,7 @@ $('btn-roster-back').addEventListener('click', () => { sfx.click(); openTitle();
 $('btn-roster-voice').addEventListener('click', () => {
   const f = getFighter(state.rosterInspectId);
   const line = pickVoiceLine(f, 'intro') || pickCatchphrase(f);
-  sfx.speak(line, { profile: f.id, interrupt: true });
+  sfx.playEvent(f.id, 'intro', line, { interrupt: true });
 });
 
 $('btn-back-title').addEventListener('click', () => { sfx.click(); openTitle(); });
@@ -695,14 +695,17 @@ $('btn-open-settings').addEventListener('click', () => {
 $('btn-test-voices').addEventListener('click', () => {
   sfx.ensureContext();
   const samples = [
-    ['jeet', 'Bullet Badshah taiyaar hai!'],
-    ['sumit', 'Protein ka power! Beast mode!'],
-    ['durgesh', 'Hum Bihari hain, halka mein mat lena!'],
-    ['adarsh', 'Ek nahi, do-do! Double trouble!'],
-    ['gf', 'Chalo, uda do!'],
+    ['jeet',       'select',      'Bullet Baba taiyaar hai!'],
+    ['jeet_gf',    'superGf',     'Chalo, uda do sabko! Woo-hoo!'],
+    ['sumit',      's3',          'Bhai, Lucknow chalte hai!'],
+    ['durgesh',    's2',          'Arre yeh semicolon kahan gaya?!'],
+    ['durgesh_gf', 's3Gf',        'E suno ji! Humse baat karo pehle!'],
+    ['adarsh',     'superStart',  'Ek nahi, do-do! Double trouble!'],
+    ['adarsh_gf1', 's1Companion', 'Coming baby! Pink power ready!'],
+    ['adarsh_gf2', 's3Gf',        'Excuse me?! Pehle maine message kiya tha!'],
   ];
-  samples.forEach(([profile, line], i) => {
-    setTimeout(() => sfx.speak(line, { profile, interrupt: false }), i * 2400);
+  samples.forEach(([speaker, eventKey, fallback], i) => {
+    setTimeout(() => sfx.playEvent(speaker, eventKey, fallback, { interrupt: false }), i * 2400);
   });
 });
 $('btn-close-settings').addEventListener('click', () => $('modal-settings').classList.add('hidden'));

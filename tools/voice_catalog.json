@@ -1,0 +1,339 @@
+{
+  "version": 1,
+  "provider": "sarvam",
+  "default_model": "bulbul:v4-flash",
+  "language_code": "hi-IN",
+  "emotion_presets": {
+    "excitement": { "pace": 1.12, "temperature": 0.85 },
+    "anger":      { "pace": 1.08, "temperature": 0.88 },
+    "shouting":   { "pace": 1.15, "temperature": 0.92 },
+    "laughter":   { "pace": 1.04, "temperature": 0.90 },
+    "confusion":  { "pace": 0.96, "temperature": 0.86 },
+    "teasing":    { "pace": 1.06, "temperature": 0.82 },
+    "dramatic":   { "pace": 0.95, "temperature": 0.88 },
+    "cocky":      { "pace": 1.05, "temperature": 0.80 },
+    "sad":        { "pace": 0.90, "temperature": 0.78 },
+    "playful":    { "pace": 1.10, "temperature": 0.84 }
+  },
+  "speakers": {
+    "jeet": {
+      "label": "Jeet – Bullet Baba",
+      "gender": "male",
+      "personality": "Overconfident, energetic Delhi-UP biker bro with Bullet 350 swagger",
+      "v4_speaker": "shubh_enhi_ads",
+      "v3_speaker": "shubh",
+      "language_code": "hi-IN",
+      "base_pace": 1.04
+    },
+    "jeet_gf": {
+      "label": "Jeet's GF (Pillion Queen)",
+      "gender": "female",
+      "personality": "Feisty, excited, playful Indian college girl cheering on the Bullet",
+      "v4_speaker": "simran_enhi_customer",
+      "v3_speaker": "simran",
+      "language_code": "hi-IN",
+      "base_pace": 1.08
+    },
+    "sumit": {
+      "label": "Sumit – Dumbbell Destroyer",
+      "gender": "male",
+      "personality": "Loud, booming, protein-obsessed gym monster who loves shouting and Lucknow plans",
+      "v4_speaker": "shubh_en_recovery",
+      "v3_speaker": "aditya",
+      "language_code": "hi-IN",
+      "base_pace": 0.94
+    },
+    "durgesh": {
+      "label": "Durgesh – The Distracted Coder",
+      "gender": "male",
+      "personality": "Funny stressed engineering student fighting bugs, assignments, and constant GF calls",
+      "v4_speaker": "shubh_hi_reels",
+      "v3_speaker": "rohan",
+      "language_code": "hi-IN",
+      "base_pace": 1.06
+    },
+    "durgesh_gf": {
+      "label": "Durgesh's Bihari GF",
+      "gender": "female",
+      "personality": "Sassy, dramatic, affectionate Bihari girlfriend demanding attention over coding",
+      "v4_speaker": "ritu_hi_customer",
+      "v3_speaker": "ritu",
+      "language_code": "hi-IN",
+      "base_pace": 1.04
+    },
+    "adarsh": {
+      "label": "Adarsh – Double Trouble",
+      "gender": "male",
+      "personality": "Charming, mischievous college Romeo flexing having two girlfriends",
+      "v4_speaker": "shubh_enhi_ads",
+      "v3_speaker": "rahul",
+      "language_code": "hi-IN",
+      "base_pace": 1.10
+    },
+    "adarsh_gf1": {
+      "label": "Adarsh's GF 1 (Pink Energy)",
+      "gender": "female",
+      "personality": "Bubbly, giggling, super enthusiastic companion",
+      "v4_speaker": "simran_en_customer",
+      "v3_speaker": "pooja",
+      "language_code": "hi-IN",
+      "base_pace": 1.12
+    },
+    "adarsh_gf2": {
+      "label": "Adarsh's GF 2 (Purple Energy)",
+      "gender": "female",
+      "personality": "Bold, assertive, jealous-funny companion ready to roast anyone",
+      "v4_speaker": "ishita_hi_devotional",
+      "v3_speaker": "ishita",
+      "language_code": "hi-IN",
+      "base_pace": 1.02
+    }
+  },
+  "clips": {
+    "jeet": {
+      "select": [
+        { "id": "select_1", "emotion": "cocky", "text": "Oye! Bullet Baba taiyaar hai! Side ho jao sab!" },
+        { "id": "select_2", "emotion": "excitement", "text": "350 CC ka asli baap aa gaya re!" }
+      ],
+      "intro": [
+        { "id": "intro_1", "emotion": "cocky", "text": "Bullet se bach ke rehna bhai, warna sidha hospital!" },
+        { "id": "intro_2", "emotion": "excitement", "text": "Pyaar bhi hai, power bhi hai, aur full petrol bhi!" }
+      ],
+      "punch": [
+        { "id": "punch_1", "emotion": "anger", "text": "Le! Kickstart!" },
+        { "id": "punch_2", "emotion": "excitement", "text": "Dishoom!" }
+      ],
+      "kick": [
+        { "id": "kick_1", "emotion": "shouting", "text": "Gear change!" },
+        { "id": "kick_2", "emotion": "cocky", "text": "Clutch chhoda!" }
+      ],
+      "grab": [
+        { "id": "grab_1", "emotion": "teasing", "text": "Arre idhar aa hero!" }
+      ],
+      "s1": [
+        { "id": "s1_1", "emotion": "shouting", "text": "Side ho jao, Bullet aa rahi hai!" },
+        { "id": "s1_2", "emotion": "anger", "text": "Bumm bumm bumm! Bullet se bach ke!" }
+      ],
+      "s2": [
+        { "id": "s2_1", "emotion": "excitement", "text": "Pillion power chalu! Jaan, sambhaal lena!" }
+      ],
+      "s3": [
+        { "id": "s3_1", "emotion": "shouting", "text": "350 CC THUNDER! Pakad ke baitho!" }
+      ],
+      "superStart": [
+        { "id": "superStart_1", "emotion": "excitement", "text": "Buckle up, jaan! Aaj toh dhoom machani hai!" }
+      ],
+      "superHit": [
+        { "id": "superHit_1", "emotion": "shouting", "text": "BULLET LOVE STORM! Ha ha ha!" }
+      ],
+      "comboFinisher": [
+        { "id": "comboFinisher_1", "emotion": "cocky", "text": "Bullet combo! Kaisa laga?" }
+      ],
+      "hit": [
+        { "id": "hit_1", "emotion": "anger", "text": "Abey helmet pe nahi maarte!" },
+        { "id": "hit_2", "emotion": "confusion", "text": "Oye! Scratch pad gaya yaar!" }
+      ],
+      "block": [
+        { "id": "block_1", "emotion": "laughter", "text": "Ha ha! Itni halki chot?" }
+      ],
+      "victory": [
+        { "id": "victory_1", "emotion": "laughter", "text": "Ha ha! Pyaar bhi, power bhi! Bullet jeet gayi bhai!" }
+      ],
+      "defeat": [
+        { "id": "defeat_1", "emotion": "sad", "text": "Arre yaar... bike puncture ho gayi kya?" }
+      ]
+    },
+    "jeet_gf": {
+      "superGf": [
+        { "id": "superGf_1", "emotion": "excitement", "text": "Chalo, uda do sabko! Woo-hoo!" },
+        { "id": "superGf_2", "emotion": "playful", "text": "Full speed jaan! Main peeche hoon!" }
+      ]
+    },
+    "sumit": {
+      "select": [
+        { "id": "select_1", "emotion": "shouting", "text": "Dumbbell Destroyer hazir hai! Protein lao!" },
+        { "id": "select_2", "emotion": "cocky", "text": "Gym mein aaja bhai, asli aukaat pata chalegi!" }
+      ],
+      "intro": [
+        { "id": "intro_1", "emotion": "teasing", "text": "Tera warm-up abhi shuru hua hai chhotu!" },
+        { "id": "intro_2", "emotion": "anger", "text": "Protein ki kami nahi hai! Utha ke patak dunga!" }
+      ],
+      "punch": [
+        { "id": "punch_1", "emotion": "anger", "text": "Hutt! Heavy!" },
+        { "id": "punch_2", "emotion": "shouting", "text": "Bicep!" }
+      ],
+      "kick": [
+        { "id": "kick_1", "emotion": "shouting", "text": "Leg day!" },
+        { "id": "kick_2", "emotion": "anger", "text": "Squat kick!" }
+      ],
+      "grab": [
+        { "id": "grab_1", "emotion": "excitement", "text": "Deadlift!" }
+      ],
+      "s1": [
+        { "id": "s1_1", "emotion": "shouting", "text": "Utha ke patak dunga! Dumbbell kha!" }
+      ],
+      "s2": [
+        { "id": "s2_1", "emotion": "excitement", "text": "Scoop gholo... PROTEIN KA POWER!" }
+      ],
+      "s3": [
+        { "id": "s3_1", "emotion": "laughter", "text": "Bhai, chhodo ladai... Lucknow chalte hai! Ha ha!" }
+      ],
+      "superStart": [
+        { "id": "superStart_1", "emotion": "shouting", "text": "Ab dikhaata hoon asli power! BEAST MODE ON!" }
+      ],
+      "superHit": [
+        { "id": "superHit_1", "emotion": "shouting", "text": "BEAST MODE ACTIVATED! BOOM!" }
+      ],
+      "comboFinisher": [
+        { "id": "comboFinisher_1", "emotion": "anger", "text": "Gym rage combo! Ek aur set!" }
+      ],
+      "hit": [
+        { "id": "hit_1", "emotion": "teasing", "text": "Bas? Ye mera warm-up bhi nahi!" },
+        { "id": "hit_2", "emotion": "anger", "text": "Arre body pe nahi!" }
+      ],
+      "block": [
+        { "id": "block_1", "emotion": "laughter", "text": "Ha ha! Steel ke muscles hain!" }
+      ],
+      "victory": [
+        { "id": "victory_1", "emotion": "laughter", "text": "Protein jeet gaya! Chalo ab Lucknow momos khaate hain!" }
+      ],
+      "defeat": [
+        { "id": "defeat_1", "emotion": "sad", "text": "Arre yaar... kal cheat day le liya tha maine..." }
+      ]
+    },
+    "durgesh": {
+      "select": [
+        { "id": "select_1", "emotion": "confusion", "text": "Aaj toh coding complete karni hai... shaayad!" },
+        { "id": "select_2", "emotion": "laughter", "text": "Coding baad mein bhai, girlfriend pehle! Ha ha!" }
+      ],
+      "intro": [
+        { "id": "intro_1", "emotion": "confusion", "text": "Bhai assignment pending hai, aur ye ladne aa gaya?" },
+        { "id": "intro_2", "emotion": "dramatic", "text": "Aaj toh code compile karke hi dum lunga!" }
+      ],
+      "punch": [
+        { "id": "punch_1", "emotion": "anger", "text": "Debug!" },
+        { "id": "punch_2", "emotion": "confusion", "text": "Ye le bug!" }
+      ],
+      "kick": [
+        { "id": "kick_1", "emotion": "anger", "text": "Reboot!" },
+        { "id": "kick_2", "emotion": "excitement", "text": "Stack overflow!" }
+      ],
+      "grab": [
+        { "id": "grab_1", "emotion": "confusion", "text": "Ctrl plus Z!" }
+      ],
+      "s1": [
+        { "id": "s1_1", "emotion": "anger", "text": "Bhai, assignment pending hai! Ye kitaabein pakad!" }
+      ],
+      "s2": [
+        { "id": "s2_1", "emotion": "confusion", "text": "Arre yeh semicolon kahan gaya?! ERROR aa gaya yaar!" }
+      ],
+      "s3": [
+        { "id": "s3_1", "emotion": "excitement", "text": "Wait baby, call aa raha hai! Ladai ruko!" }
+      ],
+      "superStart": [
+        { "id": "superStart_1", "emotion": "confusion", "text": "Coding karun ya baby se baat karun?! Dimag ghoom gaya!" }
+      ],
+      "superHit": [
+        { "id": "superHit_1", "emotion": "laughter", "text": "Ha ha! Coding baad mein, girlfriend pehle!" }
+      ],
+      "comboFinisher": [
+        { "id": "comboFinisher_1", "emotion": "excitement", "text": "Ctrl plus Z combo! Compile ho gaya!" }
+      ],
+      "hit": [
+        { "id": "hit_1", "emotion": "confusion", "text": "Abey laptop toot jaata!" },
+        { "id": "hit_2", "emotion": "anger", "text": "Oye! Save nahi kiya tha maine!" }
+      ],
+      "block": [
+        { "id": "block_1", "emotion": "teasing", "text": "Try-catch se bach gaya!" }
+      ],
+      "victory": [
+        { "id": "victory_1", "emotion": "laughter", "text": "Submission fail hua toh kya, hum jeet gaye! Ha ha!" }
+      ],
+      "defeat": [
+        { "id": "defeat_1", "emotion": "sad", "text": "Uff... syntax error ho gaya yaar, phir se backlog..." }
+      ]
+    },
+    "durgesh_gf": {
+      "s3Gf": [
+        { "id": "s3Gf_1", "emotion": "anger", "text": "E suno ji! Humse baat karo pehle! Laptop band karo!" }
+      ],
+      "superGf": [
+        { "id": "superGf_1", "emotion": "dramatic", "text": "Humse baat karo pehle! Coding toh kal bhi ho jaayega!" }
+      ]
+    },
+    "adarsh": {
+      "select": [
+        { "id": "select_1", "emotion": "cocky", "text": "Double Trouble reporting! Ek girlfriend se kya hoga bhai?" },
+        { "id": "select_2", "emotion": "laughter", "text": "Ha ha! Dono meri jaan, dono meri shaan!" }
+      ],
+      "intro": [
+        { "id": "intro_1", "emotion": "teasing", "text": "Bhai, relationship thoda complicated hai... sambhal ke!" },
+        { "id": "intro_2", "emotion": "cocky", "text": "Single log peeche hatt jao, legend aa gaya!" }
+      ],
+      "punch": [
+        { "id": "punch_1", "emotion": "playful", "text": "Swag!" },
+        { "id": "punch_2", "emotion": "cocky", "text": "Charm shot!" }
+      ],
+      "kick": [
+        { "id": "kick_1", "emotion": "excitement", "text": "Smooth!" },
+        { "id": "kick_2", "emotion": "teasing", "text": "Bye-bye!" }
+      ],
+      "grab": [
+        { "id": "grab_1", "emotion": "laughter", "text": "Blocked on WhatsApp!" }
+      ],
+      "s1": [
+        { "id": "s1_1", "emotion": "shouting", "text": "Baby, help! Dono aa jao jaldi!" }
+      ],
+      "s2": [
+        { "id": "s2_1", "emotion": "teasing", "text": "Love triangle mein phas gaya bhai! Ab bach ke dikha!" }
+      ],
+      "s3": [
+        { "id": "s3_1", "emotion": "laughter", "text": "Ha ha! Mere paas full backup hai! Lad mat lena!" }
+      ],
+      "superStart": [
+        { "id": "superStart_1", "emotion": "excitement", "text": "Ek nahi, do-do! Portal khul gaye!" }
+      ],
+      "superHit": [
+        { "id": "superHit_1", "emotion": "shouting", "text": "DOUBLE TROUBLE! Ha ha ha!" }
+      ],
+      "comboFinisher": [
+        { "id": "comboFinisher_1", "emotion": "cocky", "text": "Double trouble combo! Kya style tha!" }
+      ],
+      "hit": [
+        { "id": "hit_1", "emotion": "anger", "text": "Oye baal mat bigaad!" },
+        { "id": "hit_2", "emotion": "confusion", "text": "Arre chashma gir gaya!" }
+      ],
+      "block": [
+        { "id": "block_1", "emotion": "cocky", "text": "Nice try single bhai!" }
+      ],
+      "victory": [
+        { "id": "victory_1", "emotion": "laughter", "text": "Ha ha! Dono ne milke jeeta diya! Ab date ka time hai!" }
+      ],
+      "defeat": [
+        { "id": "defeat_1", "emotion": "sad", "text": "Arre yaar... dono ke chat mix ho gaye kya..." }
+      ]
+    },
+    "adarsh_gf1": {
+      "s1Companion": [
+        { "id": "s1Companion_1", "emotion": "excitement", "text": "Coming baby! Pink power ready!" }
+      ],
+      "s3Gf": [
+        { "id": "s3Gf_1", "emotion": "anger", "text": "Oye! Adarsh sirf mere saath coffee pe jayega!" }
+      ],
+      "superGf": [
+        { "id": "superGf_1", "emotion": "playful", "text": "Pink heart blast! Chalo udha do!" }
+      ]
+    },
+    "adarsh_gf2": {
+      "s1Companion": [
+        { "id": "s1Companion_1", "emotion": "cocky", "text": "Hatt jao, main sambhaal lungi!" }
+      ],
+      "s3Gf": [
+        { "id": "s3Gf_1", "emotion": "anger", "text": "Excuse me?! Pehle maine message kiya tha!" }
+      ],
+      "superGf": [
+        { "id": "superGf_1", "emotion": "shouting", "text": "Purple storm! Khatam kar do isko!" }
+      ]
+    }
+  }
+}

@@ -1,11 +1,14 @@
 // KAMPUS KOMBAT Audio Engine
-// Procedural Web Audio SFX + Original Arcade Background Music + Character Voices (SpeechSynthesis)
+// 1. Pre-generated AI / real recorded voice clips from assets/voices/manifest.json (ZERO runtime API calls!)
+// 2. Seamless browser SpeechSynthesis fallback for any clip not yet generated
+// 3. Procedural Web Audio SFX + Original Arcade Background Music
+// 4. Separate Master / Music / SFX / Voice volume controls
 
 const DEFAULT_AUDIO = {
   master: 0.85,
   music: 0.5,
   sfx: 0.85,
-  voice: 0.9,
+  voice: 0.92,
   musicMuted: false,
   allMuted: false,
 };
@@ -14,14 +17,30 @@ class SoundFX {
   constructor() {
     this.ctx = null;
     this.noiseBuffer = null;
+    this.voiceGain = null;
     this.settings = { ...DEFAULT_AUDIO };
     this._musicTimer = null;
     this._musicStep = 0;
     this._musicStyle = 'menu';
+
+    // Pre-generated voice asset manifest & decoded AudioBuffer cache
+    this._manifest = null;
+    this._bufferCache = new Map();     // url -> AudioBuffer | null
+    this._loadingUrls = new Map();     // url -> Promise<AudioBuffer|null>
+    this._activeVoiceSource = null;    // current AudioBufferSourceNode
+    this._lastClipId = new Map();      // "speaker:event" -> last clip id (avoid immediate repeats)
+    this._lastSpeakTime = new Map();   // key -> timestamp ms (anti-spam cooldown)
+    this._activeClipCount = 0;
+    this._totalClipCount = 0;
+    this._recordingCount = 0;
+
+    // Fallback browser SpeechSynthesis voices
     this._voices = [];
     this._voiceMap = {};
+
     this._loadSettings();
     this._initVoices();
+    this._loadVoiceManifest();
   }
 
   _initVoices() {
@@ -55,18 +74,94 @@ class SoundFX {
       return v;
     };
 
-    // Assign a DISTINCT free installed voice to every character + GF companion!
+    // Distinct fallback voices for all fighters + female companions!
     this._voiceMap = {
-      jeet:    take(['ravi', 'rishi', 'prabhat', 'en-IN.*male', 'google uk english male', 'david', 'mark', 'en-IN']),
-      sumit:   take(['george', 'daniel', 'mark', 'david', 'guy', 'google us english', 'male', 'en-US']),
-      durgesh: take(['madhur', 'hi-IN.*male', 'hindi', 'hi-IN', 'hemant', 'en-IN', 'google uk english male']),
-      adarsh:  take(['ryan', 'alex', 'fred', 'eric', 'andrew', 'en-GB', 'en-AU', 'en-US']),
-      gf:      take(['heera', 'swara', 'neerja', 'zira', 'samantha', 'female', 'google uk english female', 'aria', 'jenny']),
+      jeet:       take(['ravi', 'rishi', 'prabhat', 'en-IN.*male', 'google uk english male', 'david', 'mark', 'en-IN']),
+      jeet_gf:    take(['heera', 'swara', 'neerja', 'zira', 'samantha', 'female', 'aria', 'jenny']),
+      sumit:      take(['george', 'daniel', 'mark', 'david', 'guy', 'google us english', 'male', 'en-US']),
+      durgesh:    take(['madhur', 'hi-IN.*male', 'hindi', 'hi-IN', 'hemant', 'en-IN', 'google uk english male']),
+      durgesh_gf: take(['swara', 'heera', 'neerja', 'google हिन्दी', 'hi-IN', 'female', 'samantha']),
+      adarsh:     take(['ryan', 'alex', 'fred', 'eric', 'andrew', 'en-GB', 'en-AU', 'en-US']),
+      adarsh_gf1: take(['neerja', 'jenny', 'aria', 'zira', 'samantha', 'female']),
+      adarsh_gf2: take(['heera', 'swara', 'karen', 'victoria', 'moira', 'female']),
+      gf:         take(['heera', 'swara', 'neerja', 'zira', 'samantha', 'female', 'aria', 'jenny']),
     };
   }
 
+  async _loadVoiceManifest() {
+    try {
+      const res = await fetch('assets/voices/manifest.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      const manifest = await res.json();
+      this._manifest = manifest;
+
+      let total = 0;
+      let ready = 0;
+      let recordings = 0;
+      const preloadUrls = [];
+
+      for (const events of Object.values(manifest.clips || {})) {
+        for (const list of Object.values(events || {})) {
+          for (const entry of list || []) {
+            total += 1;
+            if (entry.generated && entry.url) {
+              ready += 1;
+              if (entry.source === 'recording') recordings += 1;
+              // Preload ready clips eagerly in the background (no API calls, purely local!)
+              if (preloadUrls.length < 48) preloadUrls.push(entry.url);
+            }
+          }
+        }
+      }
+      this._totalClipCount = total;
+      this._activeClipCount = ready;
+      this._recordingCount = recordings;
+      // Pre-warm cache politely after initial render
+      setTimeout(() => {
+        preloadUrls.forEach((u) => this._fetchBuffer(u).catch(() => {}));
+      }, 900);
+    } catch {
+      // Manifest absent — silently continue using fallback voices
+    }
+  }
+
+  async _fetchBuffer(url) {
+    if (this._bufferCache.has(url)) return this._bufferCache.get(url);
+    if (this._loadingUrls.has(url)) return this._loadingUrls.get(url);
+
+    const promise = (async () => {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) {
+          this._bufferCache.set(url, null);
+          return null;
+        }
+        const arr = await res.arrayBuffer();
+        const ctx = this.ensureContext();
+        if (!ctx) return null; // keep uncached until user unlocks AudioContext
+        const buf = await ctx.decodeAudioData(arr);
+        this._bufferCache.set(url, buf);
+        return buf;
+      } catch {
+        this._bufferCache.set(url, null);
+        return null;
+      } finally {
+        this._loadingUrls.delete(url);
+      }
+    })();
+
+    this._loadingUrls.set(url, promise);
+    return promise;
+  }
+
   getVoiceDebugSummary() {
-    return Object.entries(this._voiceMap).map(([k, v]) => `${k}: ${v ? `${v.name} (${v.lang})` : 'default'}`);
+    const base = `Clips ready: ${this._activeClipCount}/${this._totalClipCount}` +
+      (this._recordingCount ? ` (${this._recordingCount} real recordings)` : '') +
+      (this._activeClipCount === 0 ? ' — fallback SpeechSynthesis active until Sarvam clips are generated' : '');
+    const voices = Object.entries(this._voiceMap)
+      .filter(([k]) => ['jeet', 'sumit', 'durgesh', 'adarsh', 'gf'].includes(k))
+      .map(([k, v]) => `${k}: ${v ? v.name : 'default'}`);
+    return [base, ...voices];
   }
 
   _loadSettings() {
@@ -91,6 +186,9 @@ class SoundFX {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return null;
       this.ctx = new AudioCtx();
+      this.voiceGain = this.ctx.createGain();
+      this.voiceGain.gain.value = this.settings.master * this.settings.voice;
+      this.voiceGain.connect(this.ctx.destination);
       this._createNoiseBuffer();
     }
     if (this.ctx.state === 'suspended') {
@@ -109,9 +207,8 @@ class SoundFX {
 
   toggleMute() {
     this.settings.allMuted = !this.settings.allMuted;
-    if (this.settings.allMuted && window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-    }
+    if (this.settings.allMuted) this.stopVoice();
+    this._syncVoiceGain();
     this.saveSettings();
     return this.settings.allMuted;
   }
@@ -124,7 +221,27 @@ class SoundFX {
 
   setVolume(channel, val) {
     this.settings[channel] = Math.max(0, Math.min(1, Number(val)));
+    if (channel === 'master' || channel === 'voice') this._syncVoiceGain();
     this.saveSettings();
+  }
+
+  _syncVoiceGain() {
+    if (this.voiceGain) {
+      this.voiceGain.gain.value = this.settings.allMuted ? 0 : this.settings.master * this.settings.voice;
+    }
+  }
+
+  stopVoice() {
+    try {
+      if (this._activeVoiceSource) {
+        this._activeVoiceSource.stop();
+        this._activeVoiceSource.disconnect();
+        this._activeVoiceSource = null;
+      }
+    } catch {}
+    try {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    } catch {}
   }
 
   _sfxGain(base) {
@@ -178,7 +295,73 @@ class SoundFX {
     src.stop(now + dur + 0.02);
   }
 
-  // Distinct character voice playback via browser SpeechSynthesis (zero broken MP3 links!)
+  // Pick a non-repeating clip entry from manifest.json
+  _pickManifestClip(speaker, eventKey) {
+    const list = this._manifest?.clips?.[speaker]?.[eventKey];
+    if (!list || !list.length) return null;
+    const ready = list.filter((e) => e.generated && e.url);
+    const pool = ready.length ? ready : list;
+    const key = `${speaker}:${eventKey}`;
+    const lastId = this._lastClipId.get(key);
+    const candidates = pool.length > 1 ? pool.filter((e) => e.id !== lastId) : pool;
+    const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    this._lastClipId.set(key, chosen.id);
+    return chosen;
+  }
+
+  _playBuffer(buf, interrupt = false) {
+    const ctx = this.ensureContext();
+    if (!ctx || !this.voiceGain) return false;
+    this._syncVoiceGain();
+    if (interrupt) this.stopVoice();
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(this.voiceGain);
+    this._activeVoiceSource = src;
+    src.onended = () => {
+      if (this._activeVoiceSource === src) this._activeVoiceSource = null;
+    };
+    src.start();
+    return true;
+  }
+
+  /**
+   * Primary combat/UI voice trigger!
+   * Plays pre-generated AI or real recorded MP3/WAV from assets/voices/ if available,
+   * otherwise falls back gracefully to SpeechSynthesis with zero errors and zero API calls.
+   */
+  playEvent(speaker, eventKey, fallbackText = '', { interrupt = false, chance = 1.0, cooldownMs = 0 } = {}) {
+    if (this.settings.allMuted || this.settings.voice * this.settings.master < 0.05) return fallbackText;
+    if (chance < 1.0 && Math.random() > chance) return fallbackText;
+
+    const now = performance.now();
+    const cdKey = cooldownMs > 0 ? `${speaker}:${eventKey}` : null;
+    if (cdKey && now - (this._lastSpeakTime.get(cdKey) || 0) < cooldownMs) return fallbackText;
+    if (cdKey) this._lastSpeakTime.set(cdKey, now);
+
+    const entry = this._pickManifestClip(speaker, eventKey);
+    const spokenText = entry?.text || fallbackText;
+
+    if (entry && entry.generated && entry.url) {
+      const cached = this._bufferCache.get(entry.url);
+      if (cached) {
+        this._playBuffer(cached, interrupt);
+        return spokenText;
+      }
+      if (cached === undefined) {
+        this._fetchBuffer(entry.url).then((buf) => {
+          if (buf) this._playBuffer(buf, interrupt);
+          else if (spokenText) this.speak(spokenText, { profile: speaker, interrupt });
+        });
+        return spokenText;
+      }
+    }
+
+    if (spokenText) this.speak(spokenText, { profile: speaker, interrupt });
+    return spokenText;
+  }
+
+  // Fallback browser SpeechSynthesis playback (used until pre-generated AI/real clips are added)
   speak(text, { pitch = 1.0, rate = 1.05, interrupt = false, profile = 'jeet' } = {}) {
     if (!text || this.settings.allMuted || this.settings.voice * this.settings.master < 0.05) return;
     if (!('speechSynthesis' in window)) return;
@@ -187,8 +370,7 @@ class SoundFX {
       if (interrupt) window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
 
-      // Apply character-specific assigned voice + unmistakable pitch/rate separation
-      const assigned = this._voiceMap[profile];
+      const assigned = this._voiceMap[profile] || this._voiceMap.gf;
       if (assigned) {
         u.voice = assigned;
         u.lang = assigned.lang || 'en-IN';
@@ -197,11 +379,15 @@ class SoundFX {
       }
 
       const profileTune = {
-        jeet:    { pitch: 1.04, rate: 1.1 },
-        sumit:   { pitch: 0.56, rate: 0.9 },
-        durgesh: { pitch: 1.16, rate: 1.08 },
-        adarsh:  { pitch: 1.24, rate: 1.15 },
-        gf:      { pitch: 1.38, rate: 1.12 },
+        jeet:       { pitch: 1.04, rate: 1.12 },
+        jeet_gf:    { pitch: 1.38, rate: 1.14 },
+        sumit:      { pitch: 0.56, rate: 0.92 },
+        durgesh:    { pitch: 1.14, rate: 1.08 },
+        durgesh_gf: { pitch: 1.36, rate: 1.08 },
+        adarsh:     { pitch: 1.22, rate: 1.16 },
+        adarsh_gf1: { pitch: 1.46, rate: 1.18 },
+        adarsh_gf2: { pitch: 1.28, rate: 1.06 },
+        gf:         { pitch: 1.38, rate: 1.12 },
       }[profile] || { pitch, rate };
 
       u.pitch = profileTune.pitch ?? pitch;
@@ -215,26 +401,22 @@ class SoundFX {
   startMusic(style = 'menu') {
     this._musicStyle = style;
     if (this._musicTimer) return;
-    const bpmMs = 138; // ~109 BPM 16th-ish 8th step feel
+    const bpmMs = 138;
     this._musicTimer = setInterval(() => {
       if (this.settings.allMuted || this.settings.musicMuted) return;
       if (!this.ctx || this.ctx.state !== 'running') return;
       const s = this._musicStep++ % 16;
 
-      // Dhol / kick pattern
       if (s === 0 || s === 6 || s === 8 || s === 12) {
         this._playTone(130, 42, 0.14, 'sine', 0.24, 0, true);
       }
-      // Tabla / snare accent
       if (s === 4 || s === 10 || s === 14) {
         this._playNoise(0.08, this._musicStyle === 'desi' ? 1400 : 2100, 'bandpass', 0.12, 0, true);
       }
-      // Hi-hat groove
       if (s % 2 === 1) {
         this._playNoise(0.03, 5200, 'highpass', 0.05, 0, true);
       }
 
-      // Style-specific bass & riff
       const riffs = {
         menu:   [110, 0, 110, 130.8, 0, 146.8, 130.8, 0, 98, 0, 98, 110, 0, 130.8, 146.8, 164.8],
         street: [110, 110, 0, 130.8, 146.8, 0, 130.8, 110, 98, 0, 110, 130.8, 0, 164.8, 146.8, 130.8],
@@ -269,30 +451,25 @@ class SoundFX {
   slam() { this._playTone(110, 28, 0.34, 'sine', 0.5); this._playNoise(0.24, 520, 'lowpass', 0.42); }
   jump() { this._playTone(180, 420, 0.12, 'sine', 0.11); }
 
-  // Jeet: Bullet 350 engine rev!
   bulletRev() {
     this._playTone(52, 118, 0.28, 'sawtooth', 0.22);
     this._playTone(48, 86, 0.38, 'sawtooth', 0.2, 0.26);
     this._playNoise(0.5, 420, 'lowpass', 0.18, 0.1);
   }
-  // Sumit: Dumbbell metallic clang!
   dumbbellClang() {
     this._playTone(620, 590, 0.32, 'triangle', 0.25);
     this._playTone(1180, 1120, 0.22, 'sine', 0.18);
     this._playNoise(0.1, 2400, 'bandpass', 0.18);
   }
-  // Durgesh: Desi dhol hit!
   desiDhol() {
     this._playTone(180, 64, 0.24, 'sine', 0.36);
     this._playTone(320, 190, 0.14, 'triangle', 0.22, 0.12);
     this._playNoise(0.1, 1600, 'bandpass', 0.22, 0.12);
   }
-  // Adarsh: Magical twin portal chime!
   portalChime() {
     this._playTone(440, 880, 0.26, 'sine', 0.2);
     this._playTone(660, 1320, 0.32, 'triangle', 0.16, 0.08);
   }
-  // Sumit: Funny car horn ("HONK-HONK!") & tyre screech for LUCKNOW CHALTE HAI!
   carHorn() {
     this._playTone(392, 392, 0.16, 'sawtooth', 0.24, 0);
     this._playTone(494, 494, 0.16, 'sawtooth', 0.2, 0);
@@ -303,7 +480,6 @@ class SoundFX {
     this._playNoise(0.42, 2600, 'bandpass', 0.2, 0);
     this._playTone(110, 68, 0.35, 'sawtooth', 0.14, 0.05);
   }
-  // Durgesh: Keyboard typing, coding error buzz & phone ring!
   keyboardTyping() {
     for (let i = 0; i < 6; i++) {
       this._playNoise(0.025, 3200 + i * 260, 'highpass', 0.12, i * 0.045);

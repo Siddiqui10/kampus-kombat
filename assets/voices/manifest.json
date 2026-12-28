@@ -1,0 +1,1121 @@
+{
+  "version": 1,
+  "provider": "sarvam",
+  "model": "bulbul:v4-flash",
+  "speakers": {
+    "jeet": {
+      "label": "Jeet – Bullet Baba",
+      "gender": "male",
+      "personality": "Overconfident, energetic Delhi-UP biker bro with Bullet 350 swagger",
+      "resolved_speaker": "shubh_enhi_ads"
+    },
+    "jeet_gf": {
+      "label": "Jeet's GF (Pillion Queen)",
+      "gender": "female",
+      "personality": "Feisty, excited, playful Indian college girl cheering on the Bullet",
+      "resolved_speaker": "simran_enhi_customer"
+    },
+    "sumit": {
+      "label": "Sumit – Dumbbell Destroyer",
+      "gender": "male",
+      "personality": "Loud, booming, protein-obsessed gym monster who loves shouting and Lucknow plans",
+      "resolved_speaker": "shubh_en_recovery"
+    },
+    "durgesh": {
+      "label": "Durgesh – The Distracted Coder",
+      "gender": "male",
+      "personality": "Funny stressed engineering student fighting bugs, assignments, and constant GF calls",
+      "resolved_speaker": "shubh_hi_reels"
+    },
+    "durgesh_gf": {
+      "label": "Durgesh's Bihari GF",
+      "gender": "female",
+      "personality": "Sassy, dramatic, affectionate Bihari girlfriend demanding attention over coding",
+      "resolved_speaker": "ritu_hi_customer"
+    },
+    "adarsh": {
+      "label": "Adarsh – Double Trouble",
+      "gender": "male",
+      "personality": "Charming, mischievous college Romeo flexing having two girlfriends",
+      "resolved_speaker": "shubh_enhi_ads"
+    },
+    "adarsh_gf1": {
+      "label": "Adarsh's GF 1 (Pink Energy)",
+      "gender": "female",
+      "personality": "Bubbly, giggling, super enthusiastic companion",
+      "resolved_speaker": "simran_en_customer"
+    },
+    "adarsh_gf2": {
+      "label": "Adarsh's GF 2 (Purple Energy)",
+      "gender": "female",
+      "personality": "Bold, assertive, jealous-funny companion ready to roast anyone",
+      "resolved_speaker": "ishita_hi_devotional"
+    }
+  },
+  "clips": {
+    "jeet": {
+      "select": [
+        {
+          "id": "select_1",
+          "url": "assets/voices/jeet/select_1.mp3",
+          "text": "Oye! Bullet Baba taiyaar hai! Side ho jao sab!",
+          "emotion": "cocky",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        },
+        {
+          "id": "select_2",
+          "url": "assets/voices/jeet/select_2.mp3",
+          "text": "350 CC ka asli baap aa gaya re!",
+          "emotion": "excitement",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "intro": [
+        {
+          "id": "intro_1",
+          "url": "assets/voices/jeet/intro_1.mp3",
+          "text": "Bullet se bach ke rehna bhai, warna sidha hospital!",
+          "emotion": "cocky",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        },
+        {
+          "id": "intro_2",
+          "url": "assets/voices/jeet/intro_2.mp3",
+          "text": "Pyaar bhi hai, power bhi hai, aur full petrol bhi!",
+          "emotion": "excitement",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "punch": [
+        {
+          "id": "punch_1",
+          "url": "assets/voices/jeet/punch_1.mp3",
+          "text": "Le! Kickstart!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        },
+        {
+          "id": "punch_2",
+          "url": "assets/voices/jeet/punch_2.mp3",
+          "text": "Dishoom!",
+          "emotion": "excitement",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "kick": [
+        {
+          "id": "kick_1",
+          "url": "assets/voices/jeet/kick_1.mp3",
+          "text": "Gear change!",
+          "emotion": "shouting",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        },
+        {
+          "id": "kick_2",
+          "url": "assets/voices/jeet/kick_2.mp3",
+          "text": "Clutch chhoda!",
+          "emotion": "cocky",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "grab": [
+        {
+          "id": "grab_1",
+          "url": "assets/voices/jeet/grab_1.mp3",
+          "text": "Arre idhar aa hero!",
+          "emotion": "teasing",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "s1": [
+        {
+          "id": "s1_1",
+          "url": "assets/voices/jeet/s1_1.mp3",
+          "text": "Side ho jao, Bullet aa rahi hai!",
+          "emotion": "shouting",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        },
+        {
+          "id": "s1_2",
+          "url": "assets/voices/jeet/s1_2.mp3",
+          "text": "Bumm bumm bumm! Bullet se bach ke!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "s2": [
+        {
+          "id": "s2_1",
+          "url": "assets/voices/jeet/s2_1.mp3",
+          "text": "Pillion power chalu! Jaan, sambhaal lena!",
+          "emotion": "excitement",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "s3": [
+        {
+          "id": "s3_1",
+          "url": "assets/voices/jeet/s3_1.mp3",
+          "text": "350 CC THUNDER! Pakad ke baitho!",
+          "emotion": "shouting",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "superStart": [
+        {
+          "id": "superStart_1",
+          "url": "assets/voices/jeet/superStart_1.mp3",
+          "text": "Buckle up, jaan! Aaj toh dhoom machani hai!",
+          "emotion": "excitement",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "superHit": [
+        {
+          "id": "superHit_1",
+          "url": "assets/voices/jeet/superHit_1.mp3",
+          "text": "BULLET LOVE STORM! Ha ha ha!",
+          "emotion": "shouting",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "comboFinisher": [
+        {
+          "id": "comboFinisher_1",
+          "url": "assets/voices/jeet/comboFinisher_1.mp3",
+          "text": "Bullet combo! Kaisa laga?",
+          "emotion": "cocky",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "hit": [
+        {
+          "id": "hit_1",
+          "url": "assets/voices/jeet/hit_1.mp3",
+          "text": "Abey helmet pe nahi maarte!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        },
+        {
+          "id": "hit_2",
+          "url": "assets/voices/jeet/hit_2.mp3",
+          "text": "Oye! Scratch pad gaya yaar!",
+          "emotion": "confusion",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "block": [
+        {
+          "id": "block_1",
+          "url": "assets/voices/jeet/block_1.mp3",
+          "text": "Ha ha! Itni halki chot?",
+          "emotion": "laughter",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "victory": [
+        {
+          "id": "victory_1",
+          "url": "assets/voices/jeet/victory_1.mp3",
+          "text": "Ha ha! Pyaar bhi, power bhi! Bullet jeet gayi bhai!",
+          "emotion": "laughter",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "defeat": [
+        {
+          "id": "defeat_1",
+          "url": "assets/voices/jeet/defeat_1.mp3",
+          "text": "Arre yaar... bike puncture ho gayi kya?",
+          "emotion": "sad",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ]
+    },
+    "jeet_gf": {
+      "superGf": [
+        {
+          "id": "superGf_1",
+          "url": "assets/voices/jeet_gf/superGf_1.mp3",
+          "text": "Chalo, uda do sabko! Woo-hoo!",
+          "emotion": "excitement",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "simran_enhi_customer"
+        },
+        {
+          "id": "superGf_2",
+          "url": "assets/voices/jeet_gf/superGf_2.mp3",
+          "text": "Full speed jaan! Main peeche hoon!",
+          "emotion": "playful",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "simran_enhi_customer"
+        }
+      ]
+    },
+    "sumit": {
+      "select": [
+        {
+          "id": "select_1",
+          "url": "assets/voices/sumit/select_1.mp3",
+          "text": "Dumbbell Destroyer hazir hai! Protein lao!",
+          "emotion": "shouting",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        },
+        {
+          "id": "select_2",
+          "url": "assets/voices/sumit/select_2.mp3",
+          "text": "Gym mein aaja bhai, asli aukaat pata chalegi!",
+          "emotion": "cocky",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        }
+      ],
+      "intro": [
+        {
+          "id": "intro_1",
+          "url": "assets/voices/sumit/intro_1.mp3",
+          "text": "Tera warm-up abhi shuru hua hai chhotu!",
+          "emotion": "teasing",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        },
+        {
+          "id": "intro_2",
+          "url": "assets/voices/sumit/intro_2.mp3",
+          "text": "Protein ki kami nahi hai! Utha ke patak dunga!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        }
+      ],
+      "punch": [
+        {
+          "id": "punch_1",
+          "url": "assets/voices/sumit/punch_1.mp3",
+          "text": "Hutt! Heavy!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        },
+        {
+          "id": "punch_2",
+          "url": "assets/voices/sumit/punch_2.mp3",
+          "text": "Bicep!",
+          "emotion": "shouting",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        }
+      ],
+      "kick": [
+        {
+          "id": "kick_1",
+          "url": "assets/voices/sumit/kick_1.mp3",
+          "text": "Leg day!",
+          "emotion": "shouting",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        },
+        {
+          "id": "kick_2",
+          "url": "assets/voices/sumit/kick_2.mp3",
+          "text": "Squat kick!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        }
+      ],
+      "grab": [
+        {
+          "id": "grab_1",
+          "url": "assets/voices/sumit/grab_1.mp3",
+          "text": "Deadlift!",
+          "emotion": "excitement",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        }
+      ],
+      "s1": [
+        {
+          "id": "s1_1",
+          "url": "assets/voices/sumit/s1_1.mp3",
+          "text": "Utha ke patak dunga! Dumbbell kha!",
+          "emotion": "shouting",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        }
+      ],
+      "s2": [
+        {
+          "id": "s2_1",
+          "url": "assets/voices/sumit/s2_1.mp3",
+          "text": "Scoop gholo... PROTEIN KA POWER!",
+          "emotion": "excitement",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        }
+      ],
+      "s3": [
+        {
+          "id": "s3_1",
+          "url": "assets/voices/sumit/s3_1.mp3",
+          "text": "Bhai, chhodo ladai... Lucknow chalte hai! Ha ha!",
+          "emotion": "laughter",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        }
+      ],
+      "superStart": [
+        {
+          "id": "superStart_1",
+          "url": "assets/voices/sumit/superStart_1.mp3",
+          "text": "Ab dikhaata hoon asli power! BEAST MODE ON!",
+          "emotion": "shouting",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        }
+      ],
+      "superHit": [
+        {
+          "id": "superHit_1",
+          "url": "assets/voices/sumit/superHit_1.mp3",
+          "text": "BEAST MODE ACTIVATED! BOOM!",
+          "emotion": "shouting",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        }
+      ],
+      "comboFinisher": [
+        {
+          "id": "comboFinisher_1",
+          "url": "assets/voices/sumit/comboFinisher_1.mp3",
+          "text": "Gym rage combo! Ek aur set!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        }
+      ],
+      "hit": [
+        {
+          "id": "hit_1",
+          "url": "assets/voices/sumit/hit_1.mp3",
+          "text": "Bas? Ye mera warm-up bhi nahi!",
+          "emotion": "teasing",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        },
+        {
+          "id": "hit_2",
+          "url": "assets/voices/sumit/hit_2.mp3",
+          "text": "Arre body pe nahi!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        }
+      ],
+      "block": [
+        {
+          "id": "block_1",
+          "url": "assets/voices/sumit/block_1.mp3",
+          "text": "Ha ha! Steel ke muscles hain!",
+          "emotion": "laughter",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        }
+      ],
+      "victory": [
+        {
+          "id": "victory_1",
+          "url": "assets/voices/sumit/victory_1.mp3",
+          "text": "Protein jeet gaya! Chalo ab Lucknow momos khaate hain!",
+          "emotion": "laughter",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        }
+      ],
+      "defeat": [
+        {
+          "id": "defeat_1",
+          "url": "assets/voices/sumit/defeat_1.mp3",
+          "text": "Arre yaar... kal cheat day le liya tha maine...",
+          "emotion": "sad",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_en_recovery"
+        }
+      ]
+    },
+    "durgesh": {
+      "select": [
+        {
+          "id": "select_1",
+          "url": "assets/voices/durgesh/select_1.mp3",
+          "text": "Aaj toh coding complete karni hai... shaayad!",
+          "emotion": "confusion",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        },
+        {
+          "id": "select_2",
+          "url": "assets/voices/durgesh/select_2.mp3",
+          "text": "Coding baad mein bhai, girlfriend pehle! Ha ha!",
+          "emotion": "laughter",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        }
+      ],
+      "intro": [
+        {
+          "id": "intro_1",
+          "url": "assets/voices/durgesh/intro_1.mp3",
+          "text": "Bhai assignment pending hai, aur ye ladne aa gaya?",
+          "emotion": "confusion",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        },
+        {
+          "id": "intro_2",
+          "url": "assets/voices/durgesh/intro_2.mp3",
+          "text": "Aaj toh code compile karke hi dum lunga!",
+          "emotion": "dramatic",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        }
+      ],
+      "punch": [
+        {
+          "id": "punch_1",
+          "url": "assets/voices/durgesh/punch_1.mp3",
+          "text": "Debug!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        },
+        {
+          "id": "punch_2",
+          "url": "assets/voices/durgesh/punch_2.mp3",
+          "text": "Ye le bug!",
+          "emotion": "confusion",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        }
+      ],
+      "kick": [
+        {
+          "id": "kick_1",
+          "url": "assets/voices/durgesh/kick_1.mp3",
+          "text": "Reboot!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        },
+        {
+          "id": "kick_2",
+          "url": "assets/voices/durgesh/kick_2.mp3",
+          "text": "Stack overflow!",
+          "emotion": "excitement",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        }
+      ],
+      "grab": [
+        {
+          "id": "grab_1",
+          "url": "assets/voices/durgesh/grab_1.mp3",
+          "text": "Ctrl plus Z!",
+          "emotion": "confusion",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        }
+      ],
+      "s1": [
+        {
+          "id": "s1_1",
+          "url": "assets/voices/durgesh/s1_1.mp3",
+          "text": "Bhai, assignment pending hai! Ye kitaabein pakad!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        }
+      ],
+      "s2": [
+        {
+          "id": "s2_1",
+          "url": "assets/voices/durgesh/s2_1.mp3",
+          "text": "Arre yeh semicolon kahan gaya?! ERROR aa gaya yaar!",
+          "emotion": "confusion",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        }
+      ],
+      "s3": [
+        {
+          "id": "s3_1",
+          "url": "assets/voices/durgesh/s3_1.mp3",
+          "text": "Wait baby, call aa raha hai! Ladai ruko!",
+          "emotion": "excitement",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        }
+      ],
+      "superStart": [
+        {
+          "id": "superStart_1",
+          "url": "assets/voices/durgesh/superStart_1.mp3",
+          "text": "Coding karun ya baby se baat karun?! Dimag ghoom gaya!",
+          "emotion": "confusion",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        }
+      ],
+      "superHit": [
+        {
+          "id": "superHit_1",
+          "url": "assets/voices/durgesh/superHit_1.mp3",
+          "text": "Ha ha! Coding baad mein, girlfriend pehle!",
+          "emotion": "laughter",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        }
+      ],
+      "comboFinisher": [
+        {
+          "id": "comboFinisher_1",
+          "url": "assets/voices/durgesh/comboFinisher_1.mp3",
+          "text": "Ctrl plus Z combo! Compile ho gaya!",
+          "emotion": "excitement",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        }
+      ],
+      "hit": [
+        {
+          "id": "hit_1",
+          "url": "assets/voices/durgesh/hit_1.mp3",
+          "text": "Abey laptop toot jaata!",
+          "emotion": "confusion",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        },
+        {
+          "id": "hit_2",
+          "url": "assets/voices/durgesh/hit_2.mp3",
+          "text": "Oye! Save nahi kiya tha maine!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        }
+      ],
+      "block": [
+        {
+          "id": "block_1",
+          "url": "assets/voices/durgesh/block_1.mp3",
+          "text": "Try-catch se bach gaya!",
+          "emotion": "teasing",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        }
+      ],
+      "victory": [
+        {
+          "id": "victory_1",
+          "url": "assets/voices/durgesh/victory_1.mp3",
+          "text": "Submission fail hua toh kya, hum jeet gaye! Ha ha!",
+          "emotion": "laughter",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        }
+      ],
+      "defeat": [
+        {
+          "id": "defeat_1",
+          "url": "assets/voices/durgesh/defeat_1.mp3",
+          "text": "Uff... syntax error ho gaya yaar, phir se backlog...",
+          "emotion": "sad",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_hi_reels"
+        }
+      ]
+    },
+    "durgesh_gf": {
+      "s3Gf": [
+        {
+          "id": "s3Gf_1",
+          "url": "assets/voices/durgesh_gf/s3Gf_1.mp3",
+          "text": "E suno ji! Humse baat karo pehle! Laptop band karo!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "ritu_hi_customer"
+        }
+      ],
+      "superGf": [
+        {
+          "id": "superGf_1",
+          "url": "assets/voices/durgesh_gf/superGf_1.mp3",
+          "text": "Humse baat karo pehle! Coding toh kal bhi ho jaayega!",
+          "emotion": "dramatic",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "ritu_hi_customer"
+        }
+      ]
+    },
+    "adarsh": {
+      "select": [
+        {
+          "id": "select_1",
+          "url": "assets/voices/adarsh/select_1.mp3",
+          "text": "Double Trouble reporting! Ek girlfriend se kya hoga bhai?",
+          "emotion": "cocky",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        },
+        {
+          "id": "select_2",
+          "url": "assets/voices/adarsh/select_2.mp3",
+          "text": "Ha ha! Dono meri jaan, dono meri shaan!",
+          "emotion": "laughter",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "intro": [
+        {
+          "id": "intro_1",
+          "url": "assets/voices/adarsh/intro_1.mp3",
+          "text": "Bhai, relationship thoda complicated hai... sambhal ke!",
+          "emotion": "teasing",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        },
+        {
+          "id": "intro_2",
+          "url": "assets/voices/adarsh/intro_2.mp3",
+          "text": "Single log peeche hatt jao, legend aa gaya!",
+          "emotion": "cocky",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "punch": [
+        {
+          "id": "punch_1",
+          "url": "assets/voices/adarsh/punch_1.mp3",
+          "text": "Swag!",
+          "emotion": "playful",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        },
+        {
+          "id": "punch_2",
+          "url": "assets/voices/adarsh/punch_2.mp3",
+          "text": "Charm shot!",
+          "emotion": "cocky",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "kick": [
+        {
+          "id": "kick_1",
+          "url": "assets/voices/adarsh/kick_1.mp3",
+          "text": "Smooth!",
+          "emotion": "excitement",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        },
+        {
+          "id": "kick_2",
+          "url": "assets/voices/adarsh/kick_2.mp3",
+          "text": "Bye-bye!",
+          "emotion": "teasing",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "grab": [
+        {
+          "id": "grab_1",
+          "url": "assets/voices/adarsh/grab_1.mp3",
+          "text": "Blocked on WhatsApp!",
+          "emotion": "laughter",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "s1": [
+        {
+          "id": "s1_1",
+          "url": "assets/voices/adarsh/s1_1.mp3",
+          "text": "Baby, help! Dono aa jao jaldi!",
+          "emotion": "shouting",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "s2": [
+        {
+          "id": "s2_1",
+          "url": "assets/voices/adarsh/s2_1.mp3",
+          "text": "Love triangle mein phas gaya bhai! Ab bach ke dikha!",
+          "emotion": "teasing",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "s3": [
+        {
+          "id": "s3_1",
+          "url": "assets/voices/adarsh/s3_1.mp3",
+          "text": "Ha ha! Mere paas full backup hai! Lad mat lena!",
+          "emotion": "laughter",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "superStart": [
+        {
+          "id": "superStart_1",
+          "url": "assets/voices/adarsh/superStart_1.mp3",
+          "text": "Ek nahi, do-do! Portal khul gaye!",
+          "emotion": "excitement",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "superHit": [
+        {
+          "id": "superHit_1",
+          "url": "assets/voices/adarsh/superHit_1.mp3",
+          "text": "DOUBLE TROUBLE! Ha ha ha!",
+          "emotion": "shouting",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "comboFinisher": [
+        {
+          "id": "comboFinisher_1",
+          "url": "assets/voices/adarsh/comboFinisher_1.mp3",
+          "text": "Double trouble combo! Kya style tha!",
+          "emotion": "cocky",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "hit": [
+        {
+          "id": "hit_1",
+          "url": "assets/voices/adarsh/hit_1.mp3",
+          "text": "Oye baal mat bigaad!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        },
+        {
+          "id": "hit_2",
+          "url": "assets/voices/adarsh/hit_2.mp3",
+          "text": "Arre chashma gir gaya!",
+          "emotion": "confusion",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "block": [
+        {
+          "id": "block_1",
+          "url": "assets/voices/adarsh/block_1.mp3",
+          "text": "Nice try single bhai!",
+          "emotion": "cocky",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "victory": [
+        {
+          "id": "victory_1",
+          "url": "assets/voices/adarsh/victory_1.mp3",
+          "text": "Ha ha! Dono ne milke jeeta diya! Ab date ka time hai!",
+          "emotion": "laughter",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ],
+      "defeat": [
+        {
+          "id": "defeat_1",
+          "url": "assets/voices/adarsh/defeat_1.mp3",
+          "text": "Arre yaar... dono ke chat mix ho gaye kya...",
+          "emotion": "sad",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "shubh_enhi_ads"
+        }
+      ]
+    },
+    "adarsh_gf1": {
+      "s1Companion": [
+        {
+          "id": "s1Companion_1",
+          "url": "assets/voices/adarsh_gf1/s1Companion_1.mp3",
+          "text": "Coming baby! Pink power ready!",
+          "emotion": "excitement",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "simran_en_customer"
+        }
+      ],
+      "s3Gf": [
+        {
+          "id": "s3Gf_1",
+          "url": "assets/voices/adarsh_gf1/s3Gf_1.mp3",
+          "text": "Oye! Adarsh sirf mere saath coffee pe jayega!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "simran_en_customer"
+        }
+      ],
+      "superGf": [
+        {
+          "id": "superGf_1",
+          "url": "assets/voices/adarsh_gf1/superGf_1.mp3",
+          "text": "Pink heart blast! Chalo udha do!",
+          "emotion": "playful",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "simran_en_customer"
+        }
+      ]
+    },
+    "adarsh_gf2": {
+      "s1Companion": [
+        {
+          "id": "s1Companion_1",
+          "url": "assets/voices/adarsh_gf2/s1Companion_1.mp3",
+          "text": "Hatt jao, main sambhaal lungi!",
+          "emotion": "cocky",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "ishita_hi_devotional"
+        }
+      ],
+      "s3Gf": [
+        {
+          "id": "s3Gf_1",
+          "url": "assets/voices/adarsh_gf2/s3Gf_1.mp3",
+          "text": "Excuse me?! Pehle maine message kiya tha!",
+          "emotion": "anger",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "ishita_hi_devotional"
+        }
+      ],
+      "superGf": [
+        {
+          "id": "superGf_1",
+          "url": "assets/voices/adarsh_gf2/superGf_1.mp3",
+          "text": "Purple storm! Khatam kar do isko!",
+          "emotion": "shouting",
+          "generated": false,
+          "source": "pending",
+          "model": "pending",
+          "speaker_id": "ishita_hi_devotional"
+        }
+      ]
+    }
+  }
+}
