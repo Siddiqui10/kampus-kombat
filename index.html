@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KAMPUS KOMBAT – The Ultimate Showdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:ital,wght@0,500;0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-root">
+    <!-- Three.js WebGL Stage -->
+    <div id="canvas-container"></div>
+    <div id="callouts-layer"></div>
+    <div id="super-vignette"></div>
+    <div id="speed-lines"></div>
+    <div id="letterbox-top" class="letterbox"></div>
+    <div id="letterbox-bottom" class="letterbox"></div>
+
+    <!-- Offline / Module Warning -->
+    <div id="webgl-error" class="hidden">
+      <div class="error-card">
+        <h2>3D ENGINE COULDN'T LOAD</h2>
+        <p>Serve locally via <code>start_game.bat</code> or <code>python -m http.server 8000</code> and ensure internet access for Three.js.</p>
+        <p id="webgl-error-detail"></p>
+      </div>
+    </div>
+
+    <!-- CINEMATIC LOADING SCREEN -->
+    <div id="screen-loading" class="loading-screen">
+      <div class="loading-sparks"></div>
+      <div class="loading-fighters">
+        <div class="load-sil" id="ls-0"><img src="assets/characters/jeet_card.png" alt="Jeet" /><span>JEET</span></div>
+        <div class="load-sil" id="ls-1"><img src="assets/characters/sumit_card.png" alt="Sumit" /><span>SUMIT</span></div>
+        <div class="load-sil" id="ls-2"><img src="assets/characters/durgesh_card.png" alt="Durgesh" /><span>DURGESH</span></div>
+        <div class="load-sil" id="ls-3"><img src="assets/characters/adarsh_card.png" alt="Adarsh" /><span>ADARSH</span></div>
+      </div>
+      <div class="loading-logo">
+        <div class="load-eyebrow">FOUR FRIENDS. FOUR POWERS. ONE BATTLEFIELD.</div>
+        <h1>KAMPUS<span>KOMBAT</span></h1>
+        <div class="load-sub">THE ULTIMATE SHOWDOWN</div>
+      </div>
+      <div class="loading-bar-wrap">
+        <div id="loading-msg">Preparing the battlefield...</div>
+        <div class="loading-track"><div id="loading-fill"></div></div>
+        <div id="loading-pct">0%</div>
+      </div>
+    </div>
+
+    <!-- IN-GAME HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="fighter-hud p1-hud">
+          <div class="portrait-frame">
+            <img id="p1-hud-portrait" alt="P1" class="hidden" />
+            <div id="p1-hud-badge" class="portrait-badge">P1</div>
+          </div>
+          <div class="bars-stack">
+            <div class="name-row">
+              <span id="p1-hud-name" class="fighter-name">JEET</span>
+              <div id="p1-round-pips" class="round-pips"><span class="pip"></span><span class="pip"></span></div>
+            </div>
+            <div class="health-bar-outer">
+              <div id="p1-health-lag" class="health-lag"></div>
+              <div id="p1-health-fill" class="health-fill"></div>
+            </div>
+            <div class="meter-row">
+              <span class="meter-label">SHAKTI</span>
+              <div class="super-bar-outer"><div id="p1-super-fill" class="super-fill"></div></div>
+              <span id="p1-super-ready" class="super-ready hidden">MAX!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="round-label">ROUND 1</div>
+          <div id="match-timer">60</div>
+          <div class="hud-mini-actions">
+            <button id="btn-music-hud" class="mini-icon-btn" title="Music (M)">🎵</button>
+            <button id="btn-mute-hud" class="mini-icon-btn" title="Mute All (N)">🔊</button>
+            <button id="btn-pause-hud" class="mini-icon-btn" title="Pause (Esc)">⏸</button>
+          </div>
+        </div>
+
+        <div class="fighter-hud p2-hud">
+          <div class="bars-stack">
+            <div class="name-row right">
+              <div id="p2-round-pips" class="round-pips"><span class="pip"></span><span class="pip"></span></div>
+              <span id="p2-hud-name" class="fighter-name">SUMIT</span>
+            </div>
+            <div class="health-bar-outer right">
+              <div id="p2-health-lag" class="health-lag"></div>
+              <div id="p2-health-fill" class="health-fill"></div>
+            </div>
+            <div class="meter-row right">
+              <span id="p2-super-ready" class="super-ready hidden">MAX!</span>
+              <div class="super-bar-outer"><div id="p2-super-fill" class="super-fill"></div></div>
+              <span class="meter-label">SHAKTI</span>
+            </div>
+          </div>
+          <div class="portrait-frame">
+            <img id="p2-hud-portrait" alt="P2" class="hidden" />
+            <div id="p2-hud-badge" class="portrait-badge">CPU</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p1-combo" class="combo-badge left hidden">
+        <div class="combo-count">3</div>
+        <div class="combo-text">HIT COMBO</div>
+      </div>
+      <div id="p2-combo" class="combo-badge right hidden">
+        <div class="combo-count">3</div>
+        <div class="combo-text">HIT COMBO</div>
+      </div>
+
+      <div id="announce-banner" class="hidden">
+        <div id="announce-text">FIGHT!</div>
+        <div id="announce-sub"></div>
+      </div>
+
+      <div id="news-ticker">
+        <span class="ticker-badge">BREAKING</span>
+        <span id="ticker-text">LIVE SHOWDOWN: Public full josh mein!</span>
+      </div>
+
+      <div id="special-toast" class="hidden">⚡ SPECIAL READY!</div>
+
+      <!-- Circular Character-Specific Special Power Dock (shows Locked / Hits Left / Cooldown / Ready!) -->
+      <div id="special-dock">
+        <button class="sp-orb locked" id="sp-orb-s1" data-slot="s1" title="Special 1 (U / Fwd+J)">
+          <span class="sp-icon" id="sp-icon-s1">⚡</span>
+          <span class="sp-key">U</span>
+          <span class="sp-badge" id="sp-badge-s1">3 HITS</span>
+        </button>
+        <button class="sp-orb locked" id="sp-orb-s2" data-slot="s2" title="Special 2 (O / Fwd+K)">
+          <span class="sp-icon" id="sp-icon-s2">🔥</span>
+          <span class="sp-key">O</span>
+          <span class="sp-badge" id="sp-badge-s2">6 HITS</span>
+        </button>
+        <button class="sp-orb locked" id="sp-orb-s3" data-slot="s3" title="Special 3 (P)">
+          <span class="sp-icon" id="sp-icon-s3">💥</span>
+          <span class="sp-key">P</span>
+          <span class="sp-badge" id="sp-badge-s3">10 HITS</span>
+        </button>
+        <button class="sp-orb ult locked" id="sp-orb-ult" data-slot="super" title="Ultimate (Space / L)">
+          <span class="sp-icon" id="sp-icon-ult">★</span>
+          <span class="sp-key">SPC</span>
+          <span class="sp-badge" id="sp-badge-ult">100%</span>
+        </button>
+      </div>
+
+      <div id="controls-strip">
+        <div class="ctrl-pill"><b>A/D</b> Move/Block</div>
+        <div class="ctrl-pill"><b>W/S</b> Jump/Crouch</div>
+        <div class="ctrl-pill"><b>J</b> Punch ×3</div>
+        <div class="ctrl-pill"><b>K</b> Kick ×2</div>
+        <div class="ctrl-pill"><b>I</b> Grab</div>
+        <div class="ctrl-pill spec"><b>Fwd+J / U</b> <span id="hud-s1-label">Spec 1</span></div>
+        <div class="ctrl-pill spec"><b>Fwd+K / O</b> <span id="hud-s2-label">Spec 2</span></div>
+        <div class="ctrl-pill spec"><b>P</b> <span id="hud-s3-label">Spec 3</span></div>
+        <div class="ctrl-pill gold"><b>SPACE / L</b> <span id="hud-ult-label">SUPER</span></div>
+      </div>
+    </div>
+
+    <!-- Mobile / Touch Controls -->
+    <div id="touch-controls" class="hidden">
+      <div class="touch-dpad">
+        <button class="t-btn t-up" data-action="jump">▲</button>
+        <div class="t-mid-row">
+          <button class="t-btn t-left" data-action="left">◀</button>
+          <button class="t-btn t-right" data-action="right">▶</button>
+        </div>
+        <button class="t-btn t-down" data-action="crouch">▼</button>
+      </div>
+      <div class="touch-actions">
+        <button class="t-btn t-act t-punch" data-action="punch">J<br><small>PUNCH</small></button>
+        <button class="t-btn t-act t-kick" data-action="kick">K<br><small>KICK</small></button>
+        <button class="t-btn t-act t-block" data-action="block">🛡<br><small>BLOCK</small></button>
+        <button class="t-btn t-act t-spec" data-action="s1"><span id="t-icon-s1">U</span><br><small>SPEC 1</small></button>
+        <button class="t-btn t-act t-spec" data-action="s2"><span id="t-icon-s2">O</span><br><small>SPEC 2</small></button>
+        <button class="t-btn t-act t-spec" data-action="s3"><span id="t-icon-s3">P</span><br><small>SPEC 3</small></button>
+        <button class="t-btn t-act t-super" data-action="super"><span id="t-icon-ult">★</span> SUPER</button>
+      </div>
+    </div>
+
+    <!-- MAIN TITLE SCREEN (Live 4-fighter 3D lineup completely unobstructed in center!) -->
+    <div id="screen-title" class="overlay-screen hidden">
+      <div class="title-top-bar">
+        <div class="title-eyebrow">FOUR FRIENDS. FOUR POWERS. ONE BATTLEFIELD.</div>
+        <h1 class="game-title">KAMPUS<span>KOMBAT</span></h1>
+        <p class="title-sub">THE ULTIMATE SHOWDOWN</p>
+      </div>
+      <div class="title-open-window"></div>
+      <div class="title-bottom-dock">
+        <div class="title-menu-row">
+          <button id="btn-start-menu" class="btn-primary menu-btn">START FIGHT</button>
+          <button id="btn-play-friend" class="btn-secondary menu-btn">PLAY WITH FRIEND</button>
+          <button id="btn-arcade-mode" class="btn-accent menu-btn">ARCADE MODE</button>
+          <button id="btn-roster-view" class="btn-ghost menu-btn">CHARACTER ROSTER</button>
+          <button id="btn-show-controls" class="btn-ghost menu-btn">HOW TO PLAY</button>
+          <button id="btn-open-settings" class="btn-ghost menu-btn">SETTINGS</button>
+        </div>
+        <div class="title-footer-row">
+          <span id="coins-badge" class="coins-pill">🪙 0 Coins</span>
+          <span class="dot">•</span>
+          <button id="btn-music-title" class="text-btn">🎵 Music: ON</button>
+          <span class="dot">•</span>
+          <button id="btn-mute-title" class="text-btn">🔊 Sound: ON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARACTER & STAGE SELECTION -->
+    <div id="screen-select" class="overlay-screen hidden">
+      <div class="select-shell">
+        <div class="select-header">
+          <button id="btn-back-title" class="btn-ghost">← MENU</button>
+          <div class="select-title-block">
+            <h2 id="select-heading">CHOOSE YOUR FIGHTERS</h2>
+            <div class="mode-pills">
+              <button class="mode-pill active" data-mode="cpu">VS CPU</button>
+              <button class="mode-pill" data-mode="2p">LOCAL 2P</button>
+              <button class="mode-pill" data-mode="arcade">ARCADE</button>
+              <span id="difficulty-wrap">
+                <span class="diff-label">AI:</span>
+                <button class="diff-pill" data-diff="easy">Easy</button>
+                <button class="diff-pill active" data-diff="normal">Normal</button>
+                <button class="diff-pill" data-diff="hard">Hard</button>
+              </span>
+            </div>
+          </div>
+          <div class="select-right-btns">
+            <button id="btn-random-pick" class="btn-ghost" title="Random Matchup">🎲 RANDOM</button>
+            <button id="btn-open-creator" class="btn-accent small">+ CUSTOM</button>
+          </div>
+        </div>
+
+        <div class="select-stage-window" id="select-drag-zone" title="Drag left/right to rotate preview!">
+          <div class="preview-tag left">
+            <div class="tag-label">P1 • <span id="sel-p1-cat">Biker Power</span></div>
+            <div id="sel-p1-name" class="tag-name">JEET</div>
+            <div id="sel-p1-title" class="tag-sub">BULLET BADSHAH</div>
+            <div class="mini-stats">
+              <div>STR <span class="ms-bar"><i id="p1-str"></i></span></div>
+              <div>SPD <span class="ms-bar"><i id="p1-spd"></i></span></div>
+              <div>DEF <span class="ms-bar"><i id="p1-def"></i></span></div>
+            </div>
+            <div id="sel-p1-super" class="tag-power">⚡ 350CC LOVE STORM</div>
+          </div>
+          <div class="vs-emblem">VS</div>
+          <div class="preview-tag right">
+            <div class="tag-label" id="sel-p2-label">CPU</div>
+            <div id="sel-p2-name" class="tag-name">SUMIT</div>
+            <div id="sel-p2-title" class="tag-sub">DUMBBELL DESTROYER</div>
+            <div class="mini-stats right">
+              <div><span class="ms-bar"><i id="p2-str"></i></span> STR</div>
+              <div><span class="ms-bar"><i id="p2-spd"></i></span> SPD</div>
+              <div><span class="ms-bar"><i id="p2-def"></i></span> DEF</div>
+            </div>
+            <div id="sel-p2-super" class="tag-power">💥 BEAST MODE</div>
+          </div>
+        </div>
+
+        <div class="select-bottom">
+          <div class="pick-indicator">
+            <span id="pick-turn-badge" class="pick-badge p1">SELECTING: PLAYER 1</span>
+            <span id="online-status-note" class="pick-hint">Drag center to inspect • Click card for P1, then P2</span>
+          </div>
+          <div id="roster-grid" class="roster-grid"></div>
+          <div class="arena-fight-row">
+            <div class="arena-picker">
+              <span class="arena-label">STAGE:</span>
+              <button class="arena-pill active" data-arena="desiGali">🛵 Desi Gali</button>
+              <button class="arena-pill" data-arena="gymArena">🏋️ Gym Arena</button>
+              <button class="arena-pill" data-arena="biharStreet">🎪 Bihar Street</button>
+              <button class="arena-pill" data-arena="neonBattlefield">⚡ Neon Battlefield</button>
+            </div>
+            <button id="btn-start-fight" class="btn-primary fight-go-btn">FIGHT!</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARACTER ROSTER INSPECTOR SCREEN -->
+    <div id="screen-roster" class="overlay-screen hidden">
+      <div class="select-shell">
+        <div class="select-header">
+          <button id="btn-roster-back" class="btn-ghost">← MENU</button>
+          <h2>CHARACTER ROSTER</h2>
+          <button id="btn-roster-voice" class="btn-accent small">🔊 HEAR VOICE</button>
+        </div>
+        <div class="roster-inspect-body" id="roster-drag-zone">
+          <div class="roster-info-panel">
+            <div id="ri-cat" class="tag-label">Biker Power</div>
+            <h3 id="ri-name">JEET</h3>
+            <div id="ri-title" class="ri-sub">BULLET BADSHAH</div>
+            <p id="ri-bio"></p>
+            <div class="mini-stats big">
+              <div>STRENGTH <span class="ms-bar"><i id="ri-str"></i></span></div>
+              <div>SPEED <span class="ms-bar"><i id="ri-spd"></i></span></div>
+              <div>DEFENCE <span class="ms-bar"><i id="ri-def"></i></span></div>
+            </div>
+            <div id="ri-moves" class="ri-moves"></div>
+          </div>
+        </div>
+        <div id="ri-cards" class="roster-grid"></div>
+      </div>
+    </div>
+
+    <!-- PLAY WITH FRIEND MODAL (Local 2P ready + honest Online Multiplayer status) -->
+    <div id="modal-friend" class="modal-backdrop hidden">
+      <div class="modal-card small-modal">
+        <div class="modal-header">
+          <h3>PLAY WITH FRIEND</h3>
+          <button id="btn-close-friend" class="btn-ghost">✕</button>
+        </div>
+        <div class="modal-stack-btns">
+          <button id="btn-friend-local" class="btn-primary">LOCAL 2-PLAYER (SAME PC)</button>
+          <div class="online-box">
+            <h4>ONLINE ROOM MULTIPLAYER (PHASE 9)</h4>
+            <p>Online WebSocket matchmaking requires a Node.js/Python backend server (not started in this local static session). To avoid fake multiplayer, Online Room Hosting will be added in Phase 9 once you're ready to deploy or run a WebSocket server.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="modal-settings" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>SETTINGS</h3>
+          <button id="btn-close-settings" class="btn-ghost">✕</button>
+        </div>
+        <div class="settings-grid">
+          <label>Master Volume <input type="range" id="set-master" min="0" max="1" step="0.05" /></label>
+          <label>Music Volume <input type="range" id="set-music" min="0" max="1" step="0.05" /></label>
+          <label>Sound Effects <input type="range" id="set-sfx" min="0" max="1" step="0.05" /></label>
+          <label>Voice Volume <input type="range" id="set-voice" min="0" max="1" step="0.05" /></label>
+          <label>Graphics Quality
+            <select id="set-quality">
+              <option value="high">High (Shadows + Antialias)</option>
+              <option value="medium">Medium (Balanced)</option>
+              <option value="low">Low (Fastest Mobile)</option>
+            </select>
+          </label>
+          <label>Language
+            <select id="set-lang">
+              <option value="hinglish">Hinglish (Default)</option>
+              <option value="en">English Labels</option>
+            </select>
+          </label>
+          <label class="toggle-row"><input type="checkbox" id="set-shake" checked /> Camera Shake</label>
+          <label class="toggle-row"><input type="checkbox" id="set-fx" checked /> Super Screen Effects</label>
+        </div>
+        <div class="creator-actions" style="gap:10px; flex-wrap:wrap;">
+          <button id="btn-test-voices" class="btn-accent small">🔊 TEST ALL VOICES</button>
+          <button id="btn-fullscreen" class="btn-secondary">⛶ TOGGLE FULLSCREEN</button>
+        </div>
+        <p id="voice-status-list" class="ctrl-tip" style="margin-top:10px; text-align:left; font-size:0.74rem;"></p>
+      </div>
+    </div>
+
+    <!-- CUSTOM FIGHTER CREATOR MODAL -->
+    <div id="modal-creator" class="modal-backdrop hidden">
+      <div class="modal-card creator-card">
+        <div class="modal-header">
+          <h3>CREATE / IMPORT FIGHTER</h3>
+          <button id="btn-close-creator" class="btn-ghost">✕</button>
+        </div>
+        <form id="creator-form" class="creator-grid">
+          <div class="creator-photo-col">
+            <div id="creator-photo-preview" class="creator-photo-box">
+              <span>Upload Face / Pic</span>
+              <img id="creator-img-el" alt="preview" class="hidden" />
+            </div>
+            <label class="btn-secondary file-btn">Choose Image<input type="file" id="cf-image" accept="image/*" hidden /></label>
+            <button type="button" id="cf-clear-img" class="text-btn hidden">Remove Image</button>
+          </div>
+          <div class="creator-fields-col">
+            <div class="field-row">
+              <label>Name <input type="text" id="cf-name" maxlength="16" placeholder="e.g. ROCKET RAJA" required /></label>
+              <label>Nickname <input type="text" id="cf-title" maxlength="24" placeholder="e.g. STREET KING" /></label>
+            </div>
+            <div class="field-row">
+              <label>Catchphrase <input type="text" id="cf-phrase" maxlength="24" placeholder="e.g. BOOM TIME!" /></label>
+              <label>Ultimate Name <input type="text" id="cf-super-name" maxlength="24" placeholder="e.g. COSMIC SMASH" /></label>
+            </div>
+            <div class="field-row">
+              <label>Ultimate VFX
+                <select id="cf-vfx">
+                  <option value="lightning">Lightning Strike</option>
+                  <option value="bulletUltimate">Fire + Lightning Storm</option>
+                  <option value="beastBarbell">Red Earthquake Shock</option>
+                  <option value="biharStorm">Heart + Bomb Storm</option>
+                  <option value="doubleTrouble">Pink-Purple Heart Blast</option>
+                </select>
+              </label>
+              <label>Accessory
+                <select id="cf-accessory">
+                  <option value="none">Clean Face (Best for Photo)</option>
+                  <option value="spiky">Spiky Hair</option>
+                  <option value="biker">Quiff Hair</option>
+                  <option value="fade">Fade Hair</option>
+                  <option value="headband">Headband</option>
+                </select>
+              </label>
+            </div>
+            <div class="field-row colors-row">
+              <label>Outfit <input type="color" id="cf-primary" value="#ff4757" /></label>
+              <label>Accent <input type="color" id="cf-accent" value="#ffd32a" /></label>
+              <label>Skin <input type="color" id="cf-skin" value="#d9a075" /></label>
+              <label>Assign To
+                <select id="cf-slot">
+                  <option value="p1">Player 1</option>
+                  <option value="p2">Player 2 / CPU</option>
+                </select>
+              </label>
+            </div>
+            <div class="creator-actions"><button type="submit" class="btn-primary">ADD FIGHTER</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- HOW TO PLAY MODAL -->
+    <div id="modal-controls" class="modal-backdrop hidden">
+      <div class="modal-card controls-card">
+        <div class="modal-header">
+          <h3>HOW TO PLAY &amp; COMBOS</h3>
+          <button id="btn-close-controls" class="btn-ghost">✕</button>
+        </div>
+        <div class="controls-columns">
+          <div class="ctrl-col">
+            <h4>PLAYER 1 (Left)</h4>
+            <ul>
+              <li><span>Move Left / Right</span><b>A / D</b></li>
+              <li><span>Block (works vs Supers!)</span><b>Hold Away</b></li>
+              <li><span>Jump / Crouch</span><b>W / S</b></li>
+              <li><span>Punch / Kick</span><b>J / K</b></li>
+              <li><span>Grab / Throw</span><b>I</b> (or J+K)</li>
+              <li><span>Special 1 / 2</span><b>Fwd+J / Fwd+K</b> (or U / O)</li>
+              <li><span>Special 3 / Buff</span><b>P</b></li>
+              <li><span>Sweep</span><b>S + K</b></li>
+              <li><span>ULTIMATE (100% SHAKTI)</span><b>Space / L</b></li>
+              <li><span>Music / Mute / Pause</span><b>M / N / Esc</b></li>
+            </ul>
+          </div>
+          <div class="ctrl-col">
+            <h4>COMBOS &amp; PLAYER 2</h4>
+            <ul>
+              <li><span>Combo 1 (Finisher)</span><b>J + J + J</b></li>
+              <li><span>Combo 2 (Launcher)</span><b>J + J + K</b></li>
+              <li><span>Combo 3 / 4</span><b>J + K + K</b> / <b>K + K</b></li>
+              <li><span>Low Combos</span><b>S + J + J</b> / <b>S + J + K</b></li>
+              <li><span>P2 Move / Jump / Crouch</span><b>← / → / ↑ / ↓</b></li>
+              <li><span>P2 Punch / Kick / Grab</span><b>1 / 2 / 4</b></li>
+              <li><span>P2 Specials</span><b>5 / 6 / 7</b></li>
+              <li><span>P2 Ultimate</span><b>3 / Enter</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE OVERLAY -->
+    <div id="screen-pause" class="modal-backdrop hidden">
+      <div class="modal-card small-modal">
+        <h2>CHAI BREAK</h2>
+        <p>Match Paused</p>
+        <div class="modal-stack-btns">
+          <button id="btn-resume" class="btn-primary">RESUME</button>
+          <button id="btn-pause-rematch" class="btn-secondary">RESTART MATCH</button>
+          <button id="btn-pause-select" class="btn-ghost">CHARACTER SELECT</button>
+          <button id="btn-pause-menu" class="btn-ghost">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="screen-gameover" class="modal-backdrop hidden">
+      <div class="modal-card gameover-card">
+        <div id="go-winner-label" class="go-eyebrow">WINNER!</div>
+        <div class="go-portraits">
+          <div class="go-p win"><img id="go-win-img" alt="Winner" /><span id="go-win-tag">WIN</span></div>
+          <div class="go-dash">VS</div>
+          <div class="go-p lose"><img id="go-lose-img" alt="Loser" /><span>KO</span></div>
+        </div>
+        <h2 id="go-winner-name">JEET</h2>
+        <div id="go-winner-quote" class="go-quote">"350 CC ka asli baap!"</div>
+        <div class="go-stats">
+          <div><span id="go-score-p1">2</span><small>P1 ROUNDS</small></div>
+          <div><span id="go-dmg-p1">0</span><small>P1 DAMAGE</small></div>
+          <div><span id="go-combo-p1">0</span><small>MAX COMBO</small></div>
+          <div><span id="go-coins">+50</span><small>COINS</small></div>
+        </div>
+        <div class="modal-stack-btns row">
+          <button id="btn-arcade-next" class="btn-primary hidden">NEXT OPPONENT →</button>
+          <button id="btn-rematch" class="btn-primary">REMATCH</button>
+          <button id="btn-go-select" class="btn-secondary">SELECT</button>
+          <button id="btn-go-menu" class="btn-ghost">MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js?v=9"></script>
+</body>
+</html>
