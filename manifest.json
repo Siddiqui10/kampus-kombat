@@ -1,0 +1,12 @@
+{
+  "name": "KAMPUS KOMBAT – The Ultimate Showdown",
+  "short_name": "KAMPUS KOMBAT",
+  "description": "Four Friends. Four Powers. One Battlefield. 3D Arcade Fighting Game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#0e1018",
+  "theme_color": "#0e1018"
+}

@@ -104,38 +104,59 @@ const uiCallbacks = {
     updateSide('p1', f1, eng.wins.p1, 'P1');
     updateSide('p2', f2, eng.wins.p2, eng.mode === '2p' ? 'P2' : 'CPU');
 
-    // Update P1 Circular Special Power Orbs (Locked / Hits left / Cooldown / Ready Glow!)
+    // Update P1 Circular Special Power Orbs (Desktop #sp-orb-* AND Mobile #t-btn-* live Locked / Hits / Cooldown / Ready!)
     const specs = f1.config.specials || {};
     ['s1', 's2', 's3'].forEach((sl) => {
-      const orb = $(`sp-orb-${sl}`);
-      const badge = $(`sp-badge-${sl}`);
-      if (!orb || !badge) return;
       const s = specs[sl] || {};
       const req = s.hitsReq || UNLOCK_RULES[`${sl}Hits`] || 3;
       const remHits = Math.max(0, req - (f1.hitsLanded || 0));
       const cd = f1.cooldowns?.[sl] || 0;
       const cost = s.cost || 20;
-      orb.classList.remove('locked', 'cooling', 'ready');
+      let stateCls = 'ready';
+      let deskText = 'READY!';
+      let mobText = 'GO!';
       if (remHits > 0) {
-        orb.classList.add('locked');
-        badge.textContent = `${remHits} HIT${remHits > 1 ? 'S' : ''}`;
+        stateCls = 'locked';
+        deskText = `${remHits} HIT${remHits > 1 ? 'S' : ''}`;
+        mobText = `${remHits}H`;
       } else if (cd > 0) {
-        orb.classList.add('cooling');
-        badge.textContent = `${cd.toFixed(1)}s`;
+        stateCls = 'cooling';
+        deskText = `${cd.toFixed(1)}s`;
+        mobText = `${cd.toFixed(1)}s`;
       } else if (f1.superMeter < cost) {
-        orb.classList.add('locked');
-        badge.textContent = `${Math.round(cost)} MP`;
-      } else {
-        orb.classList.add('ready');
-        badge.textContent = 'READY!';
+        stateCls = 'locked';
+        deskText = `${Math.round(cost)} MP`;
+        mobText = `${Math.round(cost)}%`;
+      }
+      const orb = $(`sp-orb-${sl}`);
+      const badge = $(`sp-badge-${sl}`);
+      if (orb && badge) {
+        orb.classList.remove('locked', 'cooling', 'ready');
+        orb.classList.add(stateCls);
+        badge.textContent = deskText;
+      }
+      const tBtn = $(`t-btn-${sl}`);
+      const tBadge = $(`t-badge-${sl}`);
+      if (tBtn && tBadge) {
+        tBtn.classList.remove('locked', 'cooling', 'ready');
+        tBtn.classList.add(stateCls);
+        tBadge.textContent = mobText;
       }
     });
+    const ultReady = f1.superMeter >= 100;
     const ultOrb = $('sp-orb-ult');
     const ultBadge = $('sp-badge-ult');
     if (ultOrb && ultBadge) {
-      ultOrb.classList.toggle('ready', f1.superMeter >= 100);
-      ultOrb.classList.toggle('locked', f1.superMeter < 100);
-      ultBadge.textContent = f1.superMeter >= 100 ? 'READY!' : `${Math.round(f1.superMeter)}%`;
+      ultOrb.classList.toggle('ready', ultReady);
+      ultOrb.classList.toggle('locked', !ultReady);
+      ultBadge.textContent = ultReady ? 'READY!' : `${Math.round(f1.superMeter)}%`;
+    }
+    const tUlt = $('t-btn-super');
+    const tUltBadge = $('t-badge-ult');
+    if (tUlt && tUltBadge) {
+      tUlt.classList.toggle('ready', ultReady);
+      tUlt.classList.toggle('locked', !ultReady);
+      tUltBadge.textContent = ultReady ? 'MAX!' : `${Math.round(f1.superMeter)}%`;
     }
   },
 
@@ -194,11 +215,170 @@ const uiCallbacks = {
 engine = new FightingEngine(scene, camera, vfx, arena, uiCallbacks);
 saveCoins(state.coins);
 
-// ====== SCREEN HELPERS ======
+// ====== SCREEN, MOBILE LANDSCAPE & FULLSCREEN HELPERS ======
 function hideAllScreens() {
   ['screen-title', 'screen-select', 'screen-roster', 'screen-pause', 'screen-gameover', 'hud', 'touch-controls'].forEach((id) => $(id).classList.add('hidden'));
 }
-const isTouchDevice = () => window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 820;
+
+const isTouchDevice = () => {
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
+  const hasTouch = navigator.maxTouchPoints > 0 || 'ontouchstart' in window;
+  const mobileUA = /android|iphone|ipod|ipad|mobile/i.test(navigator.userAgent);
+  return coarse || mobileUA || (hasTouch && window.innerWidth <= 960);
+};
+
+const isPhoneLike = () => {
+  const minSide = Math.min(window.screen?.width || window.innerWidth, window.screen?.height || window.innerHeight);
+  const hasTouch = navigator.maxTouchPoints > 0 || 'ontouchstart' in window || window.matchMedia('(pointer: coarse)').matches;
+  return hasTouch && (minSide <= 900 || /android|iphone|ipod|ipad|mobile/i.test(navigator.userAgent));
+};
+
+const isPortraitNow = () => {
+  if (window.matchMedia) return window.matchMedia('(orientation: portrait)').matches;
+  return window.innerHeight > window.innerWidth;
+};
+
+const getFullscreenElement = () =>
+  document.fullscreenElement ||
+  document.webkitFullscreenElement ||
+  document.msFullscreenElement ||
+  null;
+
+const canUseFullscreen = () => {
+  const el = document.documentElement;
+  return Boolean(el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen);
+};
+
+async function enterFullscreenAndLandscape() {
+  const el = document.documentElement;
+  try {
+    if (!getFullscreenElement()) {
+      if (el.requestFullscreen) await el.requestFullscreen({ navigationUI: 'hide' });
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      else if (el.msRequestFullscreen) el.msRequestFullscreen();
+    }
+  } catch {
+    // Browsers block silent fullscreen without a user gesture; handled via #fs-prompt-chip / first tap
+  }
+  try {
+    if (screen.orientation?.lock) await screen.orientation.lock('landscape');
+  } catch {
+    // Unsupported on iOS Safari or non-fullscreen contexts
+  }
+  updateFullscreenUI();
+  scheduleResize();
+}
+
+async function toggleFullscreen() {
+  sfx.ensureContext();
+  try {
+    if (!getFullscreenElement()) {
+      await enterFullscreenAndLandscape();
+    } else if (document.exitFullscreen) {
+      await document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    }
+  } catch {
+    // Safe ignore
+  }
+  updateFullscreenUI();
+  scheduleResize();
+}
+
+let loadingStarted = false;
+let autoPausedByRotate = false;
+let autoFsArmed = false;
+
+function armFirstTapFullscreen() {
+  if (autoFsArmed || getFullscreenElement() || !canUseFullscreen() || !isPhoneLike()) return;
+  autoFsArmed = true;
+  const onFirstTap = () => {
+    autoFsArmed = false;
+    if (isPhoneLike() && !isPortraitNow() && !getFullscreenElement()) {
+      enterFullscreenAndLandscape();
+    }
+  };
+  window.addEventListener('pointerdown', onFirstTap, { once: true, capture: true });
+}
+
+function updateFullscreenUI() {
+  const fsOn = Boolean(getFullscreenElement());
+  const chip = $('fs-prompt-chip');
+  if (chip) {
+    const showChip = isPhoneLike() && !isPortraitNow() && !fsOn && canUseFullscreen();
+    chip.classList.toggle('hidden', !showChip);
+  }
+  const hudBtn = $('btn-fullscreen-hud');
+  if (hudBtn) hudBtn.textContent = fsOn ? '🗗' : '⛶';
+  const titleBtn = $('btn-fullscreen-title');
+  if (titleBtn) titleBtn.textContent = fsOn ? '🗗 Exit Full' : '⛶ Fullscreen';
+}
+
+function syncTouchControls() {
+  const inBattle = ['intro', 'fighting', 'roundOver'].includes(engine.phase);
+  const pausedByUser = engine.phase === 'paused' && !autoPausedByRotate;
+  const showTouch = isTouchDevice() && inBattle && !pausedByUser && !(isPhoneLike() && isPortraitNow());
+  $('touch-controls').classList.toggle('hidden', !showTouch);
+}
+
+function resizeViewport() {
+  const w = window.visualViewport?.width || window.innerWidth;
+  const h = window.visualViewport?.height || window.innerHeight;
+  if (w <= 0 || h <= 0) return;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+
+function scheduleResize() {
+  resizeViewport();
+  setTimeout(resizeViewport, 120);
+  setTimeout(resizeViewport, 340);
+}
+
+function applyOrientationState(fromRotation = false) {
+  const touch = isTouchDevice();
+  const phone = isPhoneLike();
+  const portrait = isPortraitNow();
+
+  document.body.classList.toggle('is-touch', touch);
+  document.body.classList.toggle('is-mobile-portrait', phone && portrait);
+  document.body.classList.toggle('is-mobile-landscape', phone && !portrait);
+
+  const rotateOverlay = $('rotate-overlay');
+  if (phone && portrait) {
+    rotateOverlay.classList.remove('hidden');
+    if (engine.phase === 'fighting' && !autoPausedByRotate) {
+      autoPausedByRotate = true;
+      engine.togglePause();
+    }
+    syncTouchControls();
+    updateFullscreenUI();
+    return;
+  }
+
+  // Landscape (or desktop): hide rotate gate & launch/resume automatically!
+  rotateOverlay.classList.add('hidden');
+  if (autoPausedByRotate && engine.phase === 'paused') {
+    autoPausedByRotate = false;
+    engine.togglePause();
+    $('screen-pause').classList.add('hidden');
+  }
+  if (!loadingStarted) {
+    loadingStarted = true;
+    runLoadingSequence();
+  }
+  if (phone && fromRotation && !getFullscreenElement()) {
+    enterFullscreenAndLandscape();
+    armFirstTapFullscreen();
+  } else if (phone && !getFullscreenElement()) {
+    armFirstTapFullscreen();
+  }
+  syncTouchControls();
+  updateFullscreenUI();
+  scheduleResize();
+}
 
 function openTitle() {
   hideAllScreens();
@@ -250,6 +430,7 @@ function launchMatch(isBoss = false) {
   if ($('sp-icon-ult')) $('sp-icon-ult').textContent = p1Cfg.superIcon || '★';
   if ($('t-icon-ult')) $('t-icon-ult').textContent = p1Cfg.superIcon || '★';
   $('hud-ult-label').textContent = p1Cfg.superName || 'SUPER';
+  syncTouchControls();
   engine.startMatch(p1Cfg, getFighter(state.p2Id), state.mode, state.difficulty, isBoss);
 }
 
@@ -530,15 +711,26 @@ $('set-quality').addEventListener('change', (e) => {
   renderer.shadowMap.enabled = q === 'high';
   renderer.setPixelRatio(q === 'low' ? 1 : Math.min(window.devicePixelRatio, q === 'medium' ? 1.5 : 2));
 });
-$('btn-fullscreen').addEventListener('click', () => {
-  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-  else document.exitFullscreen?.();
+$('btn-fullscreen').addEventListener('click', toggleFullscreen);
+$('btn-fullscreen-hud')?.addEventListener('click', toggleFullscreen);
+$('btn-fullscreen-title')?.addEventListener('click', toggleFullscreen);
+$('fs-prompt-chip')?.addEventListener('click', () => {
+  sfx.ensureContext();
+  enterFullscreenAndLandscape();
+});
+$('btn-enter-landscape-fs')?.addEventListener('click', async () => {
+  sfx.ensureContext();
+  await enterFullscreenAndLandscape();
+  // Even if orientation lock isn't supported on iOS, check state & resize cleanly
+  setTimeout(() => applyOrientationState(false), 180);
 });
 
 // Pause & Result
 function handlePauseToggle() {
+  autoPausedByRotate = false;
   const paused = engine.togglePause();
   $('screen-pause').classList.toggle('hidden', !paused);
+  syncTouchControls();
 }
 $('btn-pause-hud').addEventListener('click', handlePauseToggle);
 $('btn-resume').addEventListener('click', handlePauseToggle);
@@ -554,9 +746,9 @@ $('btn-arcade-next').addEventListener('click', () => {
 });
 $('btn-rematch').addEventListener('click', () => {
   $('screen-gameover').classList.add('hidden');
-  if (isTouchDevice()) $('touch-controls').classList.remove('hidden');
   arena.load(state.arena);
   engine.rematch();
+  syncTouchControls();
 });
 $('btn-go-select').addEventListener('click', () => openSelect(state.mode));
 $('btn-go-menu').addEventListener('click', openTitle);
@@ -675,35 +867,76 @@ window.addEventListener('keyup', (e) => {
   });
 });
 
-// Touch Controls
-document.querySelectorAll('#touch-controls .t-btn').forEach((btn) => {
-  const act = btn.dataset.action;
-  const setHold = (val) => {
-    const p1 = engine.inputs.p1;
-    if (act === 'left') p1.left = val; if (act === 'right') p1.right = val;
-    if (act === 'jump') p1.up = val; if (act === 'crouch') p1.down = val;
-    if (act === 'block') {
+// Multi-Touch Safe Controls (supports simultaneous hold + tap, pointer capture, and no sticky block keys!)
+const activeTouchPointers = new Map();
+const touchControlsEl = $('touch-controls');
+touchControlsEl?.addEventListener('contextmenu', (e) => e.preventDefault());
+
+function applyTouchHold(act, val, record = null) {
+  const p1 = engine.inputs.p1;
+  if (act === 'left') p1.left = val;
+  else if (act === 'right') p1.right = val;
+  else if (act === 'jump') p1.up = val;
+  else if (act === 'crouch') p1.down = val;
+  else if (act === 'block') {
+    if (val) {
       const f1 = engine.fighters[0];
       const backKey = f1 && f1.facing === -1 ? 'right' : 'left';
-      p1[backKey] = val;
+      if (record) record.backKey = backKey;
+      p1[backKey] = true;
+    } else if (record?.backKey) {
+      p1[record.backKey] = false;
     }
-  };
+  }
+}
+
+function releaseTouchPointer(e, btn) {
+  const rec = activeTouchPointers.get(e.pointerId);
+  if (!rec) return;
+  activeTouchPointers.delete(e.pointerId);
+  btn.classList.remove('pressed');
+  // Only release directional hold if no other active pointer is holding the same action
+  const stillHeld = Array.from(activeTouchPointers.values()).some((r) => r.act === rec.act);
+  if (!stillHeld) applyTouchHold(rec.act, false, rec);
+}
+
+document.querySelectorAll('#touch-controls .t-btn').forEach((btn) => {
+  const act = btn.dataset.action;
   btn.addEventListener('pointerdown', (e) => {
-    e.preventDefault(); sfx.ensureContext();
-    const p1 = engine.inputs.p1; setHold(true);
-    if (act === 'punch') p1.punchPressed = true; if (act === 'kick') p1.kickPressed = true;
-    if (act === 'grab') p1.grabPressed = true; if (act === 's1') p1.s1Pressed = true;
-    if (act === 's2') p1.s2Pressed = true; if (act === 's3') p1.s3Pressed = true;
-    if (act === 'super') p1.superPressed = true;
+    e.preventDefault();
+    sfx.ensureContext();
+    if (isPhoneLike() && !getFullscreenElement() && canUseFullscreen()) enterFullscreenAndLandscape();
+    try { btn.setPointerCapture(e.pointerId); } catch {}
+    const rec = { act, backKey: null };
+    activeTouchPointers.set(e.pointerId, rec);
+    btn.classList.add('pressed');
+    const p1 = engine.inputs.p1;
+    applyTouchHold(act, true, rec);
+    if (act === 'punch') p1.punchPressed = true;
+    else if (act === 'kick') p1.kickPressed = true;
+    else if (act === 'grab') p1.grabPressed = true;
+    else if (act === 's1') p1.s1Pressed = true;
+    else if (act === 's2') p1.s2Pressed = true;
+    else if (act === 's3') p1.s3Pressed = true;
+    else if (act === 'super') p1.superPressed = true;
   });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => btn.addEventListener(ev, () => setHold(false)));
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) =>
+    btn.addEventListener(ev, (e) => releaseTouchPointer(e, btn))
+  );
 });
 
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
+// React to rotation, viewport changes (address bar hide/show), and fullscreen transitions
+window.addEventListener('resize', () => applyOrientationState(false));
+window.addEventListener('orientationchange', () => setTimeout(() => applyOrientationState(true), 120));
+window.visualViewport?.addEventListener('resize', scheduleResize);
+document.addEventListener('fullscreenchange', () => { updateFullscreenUI(); scheduleResize(); });
+document.addEventListener('webkitfullscreenchange', () => { updateFullscreenUI(); scheduleResize(); });
+if (window.matchMedia) {
+  const orientMQ = window.matchMedia('(orientation: landscape)');
+  const onOrientChange = () => applyOrientationState(true);
+  if (orientMQ.addEventListener) orientMQ.addEventListener('change', onOrientChange);
+  else if (orientMQ.addListener) orientMQ.addListener(onOrientChange);
+}
 
 let prevTime = performance.now();
 function animate(now) {
@@ -713,4 +946,4 @@ function animate(now) {
   renderer.render(scene, camera);
 }
 requestAnimationFrame(animate);
-runLoadingSequence();
+applyOrientationState(false);
